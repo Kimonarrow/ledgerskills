@@ -1,0 +1,52 @@
+schemaVersion: 1
+slug: xlsx
+name: xlsx
+displayName: xlsx (Anthropic)
+summary: Anthropic's production Excel skill - read, analyze, create and edit .xlsx workbooks with formulas, formatting and charts. The most finance-relevant skill there.
+description: |
+  The xlsx skill is one of the document skills that power Claude's file
+  capabilities. For finance teams it is the foundation: it lets Claude open a
+  workbook, read and write cells and formulas, preserve formatting, and produce
+  new spreadsheets. We list it because almost every finance workflow ends in
+  Excel. Source-available (not open source) from Anthropic; we pin it to a
+  reviewed commit and scan it, but it is published by Anthropic, not us.
+type: skill
+categories: [documents]
+tags: [excel, xlsx, spreadsheet, documents, anthropic]
+vertical: general
+pricing:
+  tier: free
+source:
+  kind: git-subdir
+  repo: anthropics/skills
+  path: skills/xlsx
+  ref: main
+  pinnedSha: "57546260929473d4e0d1c1bb75297be2fdfa1949"
+  license: LicenseRef-Anthropic-Source-Available
+  author:
+    name: Anthropic
+    url: https://github.com/anthropics/skills
+marketplace:
+  listed: true
+  strict: false
+compatibility:
+  claude-code: compatible
+  claude-ai: tested
+  codex: unknown
+  cursor: unknown
+  notes: "Anthropic's own production skill; powers Claude's spreadsheet features on claude.ai."
+testEvidence:
+  verdict: untested
+  notes: "Listed for its central relevance to finance. Scanned and SHA-pinned by LedgerSkills; not yet independently workflow-tested by us. It is Anthropic's production skill."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "Third-party (Anthropic). Source-available license — we link out and pin, never rehost."
+seo:
+  keywords: [anthropic xlsx skill, claude excel skill, claude spreadsheet skill, claude code excel]
+faq:
+  - q: Is this open source?
+    a: No — Anthropic publishes the document skills (xlsx, pdf, docx, pptx) as source-available, not open source. We link to the original and pin a reviewed commit; we do not rehost it.
+  - q: Why list someone else's skill?
+    a: Because finance runs on Excel and this is the best Excel skill. Our value is scanning it, pinning it to a reviewed commit, and putting it next to the finance skills you also need.

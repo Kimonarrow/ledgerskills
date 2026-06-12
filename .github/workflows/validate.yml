@@ -1,0 +1,27 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Scanner self-test (bad fixture must fail)
+        run: npm run test:pipeline
+      - name: Validate registry + marketplace schema
+        run: npm run validate
+      - name: Marketplace manifest is not stale
+        run: npm run gen:check
+      - name: Claude plugin validate (non-blocking)
+        continue-on-error: true
+        run: npx --yes @anthropic-ai/claude-code plugin validate .

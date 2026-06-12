@@ -1,0 +1,44 @@
+---
+interface HistoryEntry { scannedAt: string; sha?: string | null; score: number; grade?: string; }
+interface Props {
+  history?: HistoryEntry[];
+  pinnedSha?: string | null;
+  drift?: { status?: string; upstreamHeadSha?: string | null };
+}
+const { history = [], pinnedSha, drift } = Astro.props;
+function shortSha(s?: string | null) { return s ? s.slice(0, 8) : '—'; }
+function fmt(d: string) { return d?.slice(0, 10) ?? ''; }
+---
+<div class="text-sm">
+  {pinnedSha && (
+    <p class="text-slate-600 mb-2">
+      Pinned commit: <code class="text-xs">{shortSha(pinnedSha)}</code>
+      {drift?.status === 'drifted' && (
+        <span class="ml-2 rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-700">
+          upstream moved to {shortSha(drift.upstreamHeadSha)} — under review
+        </span>
+      )}
+      {drift?.status === 'in-sync' && (
+        <span class="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">in sync with upstream</span>
+      )}
+    </p>
+  )}
+  {history.length > 0 ? (
+    <table class="w-full text-left">
+      <thead class="text-slate-500 text-xs">
+        <tr><th class="py-1 pr-4 font-medium">Scanned</th><th class="py-1 pr-4 font-medium">Commit</th><th class="py-1 font-medium">Score</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {history.slice().reverse().map((h) => (
+          <tr>
+            <td class="py-1 pr-4 text-slate-600">{fmt(h.scannedAt)}</td>
+            <td class="py-1 pr-4 font-mono text-xs text-slate-500">{shortSha(h.sha)}</td>
+            <td class="py-1 text-slate-700">{h.grade ?? ''} {h.score}/100</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <p class="text-slate-400 text-xs">No scan history yet.</p>
+  )}
+</div>

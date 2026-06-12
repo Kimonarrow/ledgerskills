@@ -1,0 +1,24 @@
+Sheet,Cell,Formula,Value
+Inputs,B2,0.19,0.19
+Inputs,B3,Tax rate label,Tax rate
+Revenue,B2,1200,1200
+Revenue,B3,800,800
+Revenue,B4,=SUM(B2:B3),2000
+Revenue,C2,1350,1350
+Revenue,C3,820,820
+Revenue,C4,=SUM(C2:C3),2170
+Revenue,D2,1410,1410
+Revenue,D3,860,860
+Revenue,D4,=SUM(D2:D3),2270
+Revenue,E2,1500,1500
+Revenue,E3,900,900
+Revenue,E4,=SUM(E2:E3),1500
+Revenue,B6,='C:\Forecasts\[Q2Budget.xlsx]Sheet1'!B6,1180
+Margin,D5,2270,2270
+Margin,D6,,
+Margin,D7,=D5*0.21,476.7
+Margin,D8,=D5-D7,1793.3
+Margin,D9,=D8/D6,#DIV/0!
+Summary,B3,=Margin!D9,#DIV/0!
+Summary,B5,=Scratch!A1,42
+Scratch,A1,42,42

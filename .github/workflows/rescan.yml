@@ -1,0 +1,58 @@
+name: rescan
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC — weekly curation review queue
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  rescan:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      SCAN_USE_REAL_TIME: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Re-fetch, re-scan, check drift
+        run: |
+          npm run fetch
+          npm run scan:all
+          npm run drift
+
+      - name: Open PR if scans/drift changed
+        run: |
+          if git diff --quiet registry/; then
+            echo "No registry changes."
+            exit 0
+          fi
+          BRANCH="rescan/$(date -u +%Y-%m-%d)"
+          git config user.name "ledgerskills-bot"
+          git config user.email "bot@ledgerskills.dev"
+          git checkout -b "$BRANCH"
+          git add registry/
+          git commit -m "chore: weekly re-scan + drift check"
+          git push -u origin "$BRANCH"
+          gh pr create --fill --title "Weekly re-scan $(date -u +%Y-%m-%d)" \
+            --body "Automated weekly re-scan and drift check. Review changed scan reports and any drifted pins before merging." || true
+
+      - name: File drift-review issues
+        run: |
+          node -e "const q=require('./registry/review-queue.json'); for(const d of q.drifted){console.log(d.slug+'\t'+d.repo+'\t'+d.upstreamHeadSha)}" \
+          | while IFS=$'\t' read -r slug repo head; do
+              title="drift: $slug"
+              if ! gh issue list --state open --search "$title in:title" | grep -q "$title"; then
+                gh issue create --title "$title" --label drift-review \
+                  --body "Upstream \`$repo\` moved past the pinned commit. New HEAD: \`$head\`. Re-scan the new SHA, review the diff, then update the listing's pinnedSha if safe." || true
+              fi
+            done

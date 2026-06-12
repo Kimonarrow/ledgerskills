@@ -1,0 +1,17 @@
+source,date,description,reference,amount,running_balance
+BANK,2026-05-03,Customer receipt Northwind Trading BV,INV-2041,12500.00,42326.50
+BANK,2026-05-09,Supplier payment Borealis Supplies,CHQ-1087,-3200.00,39126.50
+BANK,2026-05-15,Direct debit utilities Helios Energy,DD-5520,-640.00,38486.50
+BANK,2026-05-22,Customer receipt Cascade Foods Ltd,INV-2044,4870.00,43356.50
+BANK,2026-05-28,Standing order rent Pinegate Estates,SO-3301,-1500.00,41856.50
+BANK,2026-05-31,Bank service charge,FEE-MAY,-45.00,41811.50
+BANK,2026-05-31,Interest credit,INT-MAY,18.50,41830.00
+BANK,2026-06-01,Card settlement batch Stripe,CARDSET-0529,2046.50,43876.50
+LEDGER,2026-05-03,Receipt Northwind Trading BV invoice,INV-2041,12500.00,
+LEDGER,2026-05-08,Payment Borealis Supplies cheque,CHQ 1087,-3200.00,
+LEDGER,2026-05-15,Utilities direct debit Helios Energy,DD-5520,-640.00,
+LEDGER,2026-05-22,Receipt Cascade Foods Ltd,INV-2044,4870.00,
+LEDGER,2026-05-28,Rent standing order Pinegate Estates,SO-3301,-1500.00,
+LEDGER,2026-05-29,Card settlement Stripe payouts,CARDSET-0529,2046.50,
+LEDGER,2026-05-30,Cheque payment Vertex Logistics,CHQ-1091,-1450.00,
+LEDGER,2026-05-31,Cash sale deposit lodged,DEP-0531,2000.00,

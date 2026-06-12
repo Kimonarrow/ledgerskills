@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ledgerskills.dev/schema/scan.schema.json",
+  "title": "LedgerSkills scan report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slug", "scannedAt", "score", "grade", "checks", "files"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "scannedAt": { "type": "string", "format": "date-time" },
+    "sourceSha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "grade": { "enum": ["A", "B", "C", "F"] },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["pass", "warn", "fail", "info", "skipped"] },
+          "severity": { "enum": ["high", "medium", "low", "info"] },
+          "reason": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "rule"],
+              "properties": {
+                "file": { "type": "string" },
+                "line": { "type": "integer" },
+                "rule": { "type": "string" },
+                "severity": { "enum": ["high", "medium", "low", "info"] },
+                "excerpt": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "totalBytes"],
+      "properties": {
+        "count": { "type": "integer" },
+        "totalBytes": { "type": "integer" }
+      }
+    },
+    "drift": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pinnedSha": { "type": ["string", "null"] },
+        "upstreamHeadSha": { "type": ["string", "null"] },
+        "status": { "enum": ["in-sync", "drifted", "unknown", "not-applicable"] },
+        "checkedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scannedAt", "score"],
+        "properties": {
+          "scannedAt": { "type": "string", "format": "date-time" },
+          "sha": { "type": ["string", "null"] },
+          "score": { "type": "integer" },
+          "grade": { "type": "string" }
+        }
+      }
+    }
+  }
+}

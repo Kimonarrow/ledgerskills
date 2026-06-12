@@ -1,0 +1,7 @@
+transaction_id,supplier_name,supplier_country,supplier_vat_status,customer_name,customer_country,customer_type,customer_vat_number,supply_type,service_nature,goods_from,goods_to,net_amount,currency,notes
+T-001,Aurora Components Ltd,IE,registered,Northwind Trading BV,NL,business,NL000000001B01,goods,,IE,NL,42000,EUR,Machinery dispatched cross-border
+T-002,Aurora Components Ltd,IE,registered,Private buyer (DE consumer),DE,private,,goods,,IE,DE,180,EUR,Online sale to consumer
+T-003,Helios Advisory GmbH,DE,registered,Northwind Trading BV,NL,business,NL000000001B01,services,management consultancy,,,9500,EUR,Remote advisory engagement
+T-004,Riverside Build Oy,FI,registered,Aurora Components Ltd,IE,business,IE0000000XA,services,construction on building in FI,,,26000,EUR,On-site works in Finland
+T-005,Aurora Components Ltd,IE,registered,Pacific Imports Inc,US,business,,goods,,IE,US,15000,EUR,Export outside the EU
+T-006,Stream Media Sarl,LU,registered,Private buyer (FR consumer),FR,private,,services,electronically supplied streaming,,,12,EUR,Digital subscription B2C

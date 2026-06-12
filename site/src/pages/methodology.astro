@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { brand } from '../lib/data';
+---
+<Layout
+  title="How we vet skills — methodology"
+  description="The exact security-scan checks, scoring rubric, SHA-pinning policy and takedown process behind every LedgerSkills listing. Scanned, not certified."
+  path="/methodology/"
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 prose-ls">
+    <h1 class="text-3xl font-bold text-slate-900">How we vet skills</h1>
+    <p>
+      Roughly a third of community Claude skills have security flaws, and skills removed elsewhere
+      for malware still appear in scraped directories. {brand.brand} exists because finance teams
+      cannot read code to judge that risk themselves. Here is exactly what we do — published so the
+      claim is auditable. Our badge says <strong>"scanned"</strong>, never <strong>"safe"</strong>.
+    </p>
+
+    <h2>The checks we run on every listing</h2>
+    <ul>
+      <li><strong>Invisible / zero-width characters.</strong> We scan every text file for zero-width spaces, word joiners, the Unicode tag block and other invisible characters used to smuggle hidden instructions into a SKILL.md. (A leading byte-order mark is ignored — it is benign.)</li>
+      <li><strong>Bidirectional control characters.</strong> "Trojan Source"-style direction overrides that make text read differently than it executes.</li>
+      <li><strong>Prompt-injection &amp; suspicious patterns.</strong> A rule set looking for instructions to override prior directions, to hide actions from you, to pipe a remote script into a shell, to decode-then-execute, to reach for credentials or <code>.env</code>/<code>.ssh</code>, or to exfiltrate data. In instruction text these are scored strictly; in real code, bare use of <code>subprocess</code>/<code>eval</code> is treated as a capability disclosure, not malware.</li>
+      <li><strong>Bundled scripts &amp; executables.</strong> We inventory every script and binary and flag auto-executing hooks or MCP servers as elevated capability.</li>
+      <li><strong>Frontmatter validity.</strong> The SKILL.md <code>name</code> and <code>description</code> are checked against the Agent Skills spec limits.</li>
+      <li><strong>mcp-scan (optional).</strong> When available, we run Invariant Labs' mcp-scan over any bundled MCP configuration.</li>
+    </ul>
+
+    <h2>Scoring</h2>
+    <p>Every listing starts at 100. We deduct per finding by severity:</p>
+    <ul>
+      <li>High severity: −40</li>
+      <li>Medium severity: −15</li>
+      <li>Low severity: −5</li>
+      <li>Informational (capability disclosures): 0</li>
+    </ul>
+    <p>The score maps to a grade: <strong>A</strong> ≥ 90, <strong>B</strong> ≥ 75, <strong>C</strong> ≥ 60, <strong>F</strong> below 60. A listing must score at least a C, and pass human review, to be listed at all.</p>
+
+    <h2>SHA-pinning &amp; drift</h2>
+    <p>
+      Every third-party skill is pinned to a specific reviewed commit. Installing through {brand.brand}
+      gives you that exact commit — not whatever is on the upstream branch today. A weekly job checks
+      whether upstream has moved; if it has, the listing goes into a review queue. We never auto-bump a
+      pin. Re-pinning is a deliberate act: re-scan, review the diff, then update.
+    </p>
+
+    <h2 id="testing">"We tested it"</h2>
+    <p>
+      For our own finance skills we run each one on a synthetic but realistic file and record the verdict.
+      Third-party skills are scanned and pinned, and we say plainly when we have not yet independently
+      tested them — we will not claim a test we did not run.
+    </p>
+
+    <h2 id="disclaimer">Disclaimer</h2>
+    <p>
+      Every skill listed here is a <strong>drafting and analysis aid, not professional advice</strong>. Nothing
+      here is accounting, audit, tax, investment, or legal advice. Output must be reviewed and approved by a
+      qualified professional before use or reliance. Tax skills produce preliminary analysis to verify with an
+      advisor, never definitive positions. A scan grade reflects automated checks plus human review; it reduces
+      risk but cannot guarantee safety.
+    </p>
+
+    <h2 id="takedown">Report a skill / takedown policy</h2>
+    <p>
+      Found something suspicious in a listed skill? Open an issue on our GitHub repo or email us. Our policy is
+      to <strong>delist first and investigate second</strong>. Sponsorship, where it exists, never influences a
+      scan score or a listing decision — the rubric above is the only input.
+    </p>
+
+    <h2>Independence</h2>
+    <p>
+      {brand.brand} is an independent project and is not affiliated with or endorsed by Anthropic. "Claude" is a
+      trademark of Anthropic, PBC, used here only to describe compatibility.
+    </p>
+  </article>
+</Layout>

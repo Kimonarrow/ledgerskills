@@ -1,0 +1,15 @@
+parameter,value
+deal_type,Buy-side
+target_name,Aurora Components Ltd
+industry,Manufacturing - precision components
+revenue_eur,48000000
+ebitda_eur,6200000
+legal_entities,2
+geographies,Netherlands; Germany
+fiscal_year_end,31 December
+reporting_framework,IFRS for SMEs
+diligence_period_weeks,6
+in_scope_workstreams,Financials; QofE; Working Capital; Net Debt; Tax; Commercial; HR
+completion_mechanism,Completion accounts
+materiality_basis,0.65% of revenue
+counterparty,Northwind Trading BV (acquirer)

@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ScanBadge from '../../components/ScanBadge.astro';
+import ScanReport from '../../components/ScanReport.astro';
+import CompatibilityMatrix from '../../components/CompatibilityMatrix.astro';
+import InstallCommand from '../../components/InstallCommand.astro';
+import ShaHistory from '../../components/ShaHistory.astro';
+import EmailCapture from '../../components/EmailCapture.astro';
+import { getCatalog, getCatalogItem } from '../../lib/catalog';
+import { brand, installCommand, marketplaceAddCommand } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  return catalog
+    .filter((i) => i.listing.pricing.tier === 'free')
+    .map((i) => ({ params: { slug: i.slug } }));
+}
+
+const { slug } = Astro.params;
+const item = await getCatalogItem(slug!);
+if (!item) return Astro.redirect('/skills/');
+const { listing, scan } = item;
+const src = listing.source;
+const verdict = listing.testEvidence?.verdict;
+const verdictLabel: Record<string, string> = { pass: 'Passed our test', partial: 'Partially passed', fail: 'Failed our test', untested: 'Scanned & pinned, not yet independently tested' };
+
+const repoUrl = src.repo ? `https://github.com/${src.repo}${src.path ? `/tree/${src.pinnedSha}/${src.path}` : ''}` : null;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: listing.displayName,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Claude Code, claude.ai',
+    description: listing.summary,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    ...(scan ? { aggregateRating: undefined } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Catalog', item: `${brand.siteUrl}/skills/` },
+      { '@type': 'ListItem', position: 2, name: listing.displayName, item: `${brand.siteUrl}/skills/${slug}/` },
+    ],
+  },
+  ...(listing.faq && listing.faq.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: listing.faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }]
+    : []),
+];
+---
+<Layout title={`${listing.displayName} — vetted Claude skill`} description={listing.summary} path={`/skills/${slug}/`} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-4xl px-4 py-12">
+    <nav class="text-sm text-slate-400 mb-4"><a href="/skills/" class="hover:underline">Catalog</a> / {listing.displayName}</nav>
+
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">{listing.displayName}</h1>
+        <p class="mt-2 text-lg text-slate-600">{listing.summary}</p>
+      </div>
+      {scan && <ScanBadge grade={scan.grade} score={scan.score} size="lg" />}
+    </div>
+
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      {listing.categories.map((c) => <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{c}</span>)}
+      {(listing.tags ?? []).map((t) => <span class="rounded bg-slate-50 px-2 py-0.5 text-xs text-slate-400">{t}</span>)}
+    </div>
+
+    <!-- Install -->
+    <section class="mt-8 space-y-3">
+      <h2 class="text-lg font-semibold text-slate-800">Install</h2>
+      <InstallCommand command={marketplaceAddCommand()} label="1. Add the marketplace (once)" />
+      <InstallCommand command={installCommand(listing)} label="2. Install this plugin" />
+      <p class="text-sm text-slate-500">
+        On claude.ai instead of Claude Code? Open Customize &gt; Plugins &gt; Add from a repository and paste
+        <code class="text-xs">{brand.githubOwner === 'SET-AT-DEPLOY' ? 'YOUR-GITHUB-USERNAME' : brand.githubOwner}/{brand.publicRepo}</code>, or upload a single SKILL.md from the source.
+      </p>
+    </section>
+
+    <!-- Bundled skills -->
+    {listing.bundledSkills && listing.bundledSkills.length > 0 && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold text-slate-800">Skills in this plugin</h2>
+        <ul class="mt-3 divide-y divide-slate-100 rounded-lg border border-slate-200">
+          {listing.bundledSkills.map((s) => (
+            <li class="px-4 py-3">
+              <code class="text-sm font-semibold text-[var(--color-brand-dark)]">{s.name}</code>
+              <p class="text-sm text-slate-500">{s.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Scan report (unique data) -->
+    {scan && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-800">Security scan</h2>
+        <p class="text-sm text-slate-500 mb-3">
+          Grade <strong>{scan.grade}</strong> ({scan.score}/100) across {scan.files.count} files.
+          Last scanned {scan.scannedAt.slice(0, 10)}.
+        </p>
+        <ScanReport checks={scan.checks} />
+      </section>
+    )}
+
+    <!-- Test verdict (unique data) -->
+    {verdict && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-800">Our test</h2>
+        <div class="mt-2 rounded-lg border border-slate-200 p-4 text-sm">
+          <p class="font-medium text-slate-700">{verdictLabel[verdict] ?? verdict}</p>
+          {listing.testEvidence?.inputUsed && <p class="mt-1 text-slate-500">Input: {listing.testEvidence.inputUsed}</p>}
+          {listing.testEvidence?.outputProduced && <p class="text-slate-500">Output: {listing.testEvidence.outputProduced}</p>}
+          {listing.testEvidence?.notes && <p class="mt-1 text-slate-500">{listing.testEvidence.notes}</p>}
+        </div>
+      </section>
+    )}
+
+    <!-- Compatibility -->
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold text-slate-800">Compatibility</h2>
+      <div class="mt-2"><CompatibilityMatrix compatibility={listing.compatibility} /></div>
+    </section>
+
+    <!-- Source & history (unique data) -->
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold text-slate-800">Source &amp; scan history</h2>
+      <div class="mt-2 text-sm text-slate-600 space-y-1">
+        {src.author && <p>Author: {src.author.url ? <a href={src.author.url} class="text-[var(--color-brand-dark)] underline">{src.author.name}</a> : src.author.name}</p>}
+        {src.license && <p>License: {src.license}</p>}
+        {repoUrl && <p>Upstream: <a href={repoUrl} class="text-[var(--color-brand-dark)] underline break-all">{src.repo}{src.path ? `/${src.path}` : ''}</a> (we link out and pin; we never rehost)</p>}
+        {src.kind === 'first-party' && <p>First-party LedgerSkills plugin (MIT).</p>}
+      </div>
+      <div class="mt-3">
+        <ShaHistory history={scan?.history} pinnedSha={src.pinnedSha ?? scan?.sourceSha} drift={scan?.drift} />
+      </div>
+    </section>
+
+    <!-- Editorial description -->
+    <section class="mt-10 prose-ls max-w-none">
+      <h2>About this skill</h2>
+      <p set:html={listing.description.replace(/\n/g, '<br/>')} />
+      {listing.curation.notes && <p class="text-sm text-slate-500"><strong>Curator notes:</strong> {listing.curation.notes}</p>}
+    </section>
+
+    <!-- FAQ -->
+    {listing.faq && listing.faq.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-800">FAQ</h2>
+        <div class="mt-3 space-y-3">
+          {listing.faq.map((f) => (
+            <details class="rounded-lg border border-slate-200 p-4">
+              <summary class="cursor-pointer font-medium text-slate-700">{f.q}</summary>
+              <p class="mt-2 text-sm text-slate-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mt-12 rounded-xl bg-rose-50 border border-rose-100 p-4 text-sm text-rose-900" id="disclaimer">
+      <strong>Disclaimer.</strong> This skill is a drafting and analysis aid, not professional advice. It does not
+      provide accounting, audit, tax, investment, or legal advice. All output must be reviewed and approved by a
+      qualified professional before use or reliance.
+    </div>
+
+    <div class="mt-10"><EmailCapture /></div>
+  </article>
+</Layout>

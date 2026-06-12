@@ -1,0 +1,21 @@
+item_id,description,book_value,date,account
+INV-0001,Aurora Components Ltd - raw steel,12500,2025-01-08,Accounts Payable
+INV-0002,Northwind Trading BV - freight,3400,2025-01-15,Accounts Payable
+INV-0003,Aurora Components Ltd - fasteners,8750,2025-02-02,Accounts Payable
+INV-0004,Meridian Supplies Co - packaging,5600,2025-02-11,Accounts Payable
+INV-0005,Northwind Trading BV - resin,21000,2025-02-19,Accounts Payable
+INV-0006,Cedar Logistics Ltd - haulage,4200,2025-03-03,Accounts Payable
+INV-0007,Aurora Components Ltd - CNC machine,96000,2025-03-10,Accounts Payable
+INV-0008,Meridian Supplies Co - labels,1800,2025-03-22,Accounts Payable
+INV-0009,Northwind Trading BV - resin,19500,2025-04-05,Accounts Payable
+INV-0010,Cedar Logistics Ltd - haulage,3900,2025-04-14,Accounts Payable
+INV-0011,Aurora Components Ltd - raw steel,14200,2025-04-27,Accounts Payable
+INV-0012,Meridian Supplies Co - packaging,6100,2025-05-06,Accounts Payable
+INV-0013,Northwind Trading BV - freight,2750,2025-05-13,Accounts Payable
+INV-0014,Aurora Components Ltd - fasteners,18000,2025-05-21,Accounts Payable
+INV-0015,Cedar Logistics Ltd - storage,7300,2025-06-02,Accounts Payable
+INV-0016,Meridian Supplies Co - labels,2200,2025-06-09,Accounts Payable
+INV-0017,Northwind Trading BV - resin,22500,2025-06-17,Accounts Payable
+INV-0018,Aurora Components Ltd - raw steel,15800,2025-06-24,Accounts Payable
+INV-0019,Cedar Logistics Ltd - haulage,4500,2025-07-01,Accounts Payable
+INV-0020,Meridian Supplies Co - tooling,11000,2025-07-08,Accounts Payable

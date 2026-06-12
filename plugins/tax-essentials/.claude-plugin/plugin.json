@@ -1,0 +1,7 @@
+{
+  "name": "tax-essentials",
+  "version": "1.0.0",
+  "description": "Free tax drafting aids for Claude: EU VAT place-of-supply analysis, transfer pricing documentation outlines and VAT invoice checks. Preliminary analysis to verify with an advisor — never definitive tax positions.",
+  "author": { "name": "LedgerSkills" },
+  "license": "MIT"
+}

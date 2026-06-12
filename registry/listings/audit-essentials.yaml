@@ -1,0 +1,61 @@
+schemaVersion: 1
+slug: audit-essentials
+name: audit-essentials
+displayName: Audit Essentials
+summary: Five free, security-vetted Claude skills for audit fieldwork — formula auditing, JE testing, sampling, disclosure checks and tie-outs.
+description: |
+  Audit Essentials is a free plugin of five skills for the parts of audit
+  fieldwork that eat your evenings: sweeping a workbook for spreadsheet risk,
+  running journal-entry anomaly screens over a GL extract, designing a
+  defensible sample, checking a financial-statements draft against core IFRS
+  disclosures, and tying the statements to the trial balance. Built on public
+  methodology (ISA concepts, IFRS) — never any firm's internal templates.
+type: plugin
+categories: [audit]
+tags: [audit, isa, journal-entry-testing, sampling, ifrs, excel]
+vertical: finance
+pricing:
+  tier: free
+source:
+  kind: first-party
+  localPath: plugins/audit-essentials
+  license: MIT
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: true
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Pure SKILL.md skills; no MCP server or hooks. Works wherever the Agent Skills standard is supported."
+testEvidence:
+  verdict: pass
+  inputUsed: "Bundled synthetic GL and workbook samples"
+  outputProduced: "Findings workpapers (Markdown/CSV)"
+  notes: "Each skill ships a synthetic sample so you can verify output in under a minute."
+  testedAt: 2026-06-12
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party. Authored on public ISA/IFRS methodology; reviewed for compliance and scanned clean."
+seo:
+  keywords: [claude skills for auditors, claude code audit skills, journal entry testing ai, audit sampling claude]
+bundledSkills:
+  - name: excel-formula-auditor
+    summary: Sweep a workbook for hardcodes, broken links, error chains, hidden sheets and sign errors before review.
+  - name: journal-entry-tester
+    summary: Run ISA 240-style JE anomaly screens over a GL extract and flag items for follow-up.
+  - name: audit-sampling-memo
+    summary: Choose MUS/attribute/haphazard sampling, size the sample, and draft the sampling memo (ISA 530).
+  - name: ifrs-disclosure-checklist
+    summary: Check an FS draft against core IAS 1 / IFRS 7 / 15 / 16 disclosures and list the gaps.
+  - name: fs-tie-out-helper
+    summary: Foot, cross-foot and tie statements to the trial balance; flag untied amounts.
+faq:
+  - q: Do I need to be a developer to use these?
+    a: No. Install in Claude Code with one command, or upload a single SKILL.md to claude.ai. Each skill page shows both paths.
+  - q: Is this affiliated with my audit firm's methodology?
+    a: No. Every skill is built on publicly available standards and generic professional practice only.

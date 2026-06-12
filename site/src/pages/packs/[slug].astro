@@ -1,0 +1,106 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ScanBadge from '../../components/ScanBadge.astro';
+import ScanReport from '../../components/ScanReport.astro';
+import CompatibilityMatrix from '../../components/CompatibilityMatrix.astro';
+import PolarButton from '../../components/PolarButton.astro';
+import { getPaidListings, getCatalogItem } from '../../lib/catalog';
+import { brand } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const packs = await getPaidListings();
+  return packs.map((i) => ({ params: { slug: i.slug } }));
+}
+
+const { slug } = Astro.params;
+const item = await getCatalogItem(slug!);
+if (!item) return Astro.redirect('/packs/');
+const { listing, scan } = item;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: listing.displayName,
+    description: listing.summary,
+    offers: {
+      '@type': 'Offer',
+      price: String(listing.pricing.foundingPriceEUR ?? listing.pricing.priceEUR ?? 0),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    },
+  },
+];
+---
+<Layout title={`${listing.displayName} — premium Claude skill pack`} description={listing.summary} path={`/packs/${slug}/`} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-4xl px-4 py-12">
+    <nav class="text-sm text-slate-400 mb-4"><a href="/packs/" class="hover:underline">Premium packs</a> / {listing.displayName}</nav>
+
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">{listing.displayName}</h1>
+        <p class="mt-2 text-lg text-slate-600">{listing.summary}</p>
+      </div>
+      {scan && <ScanBadge grade={scan.grade} score={scan.score} size="lg" />}
+    </div>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-3">
+      <div class="md:col-span-2 prose-ls max-w-none">
+        <p set:html={listing.description.replace(/\n/g, '<br/>')} />
+        <h2>What's inside</h2>
+        <ul>
+          {(listing.bundledSkills ?? []).map((s) => (
+            <li><code>{s.name}</code> — {s.summary}</li>
+          ))}
+        </ul>
+      </div>
+      <aside class="md:col-span-1">
+        <div class="rounded-xl border border-slate-200 p-5 sticky top-6">
+          <PolarButton
+            checkoutUrl={listing.pricing.checkoutUrl}
+            priceEUR={listing.pricing.priceEUR}
+            foundingPriceEUR={listing.pricing.foundingPriceEUR}
+          />
+          <ul class="mt-4 space-y-1 text-xs text-slate-500">
+            <li>✓ {listing.bundledSkills?.length ?? 0} premium skills</li>
+            <li>✓ Private-repo access on purchase</li>
+            <li>✓ 12 months of updates</li>
+            <li>✓ Single-user commercial license</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    {scan && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-800">Security scan</h2>
+        <p class="text-sm text-slate-500 mb-3">Grade {scan.grade} ({scan.score}/100). Last scanned {scan.scannedAt.slice(0, 10)}.</p>
+        <ScanReport checks={scan.checks} />
+      </section>
+    )}
+
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold text-slate-800">Compatibility</h2>
+      <div class="mt-2"><CompatibilityMatrix compatibility={listing.compatibility} /></div>
+    </section>
+
+    {listing.faq && listing.faq.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-800">FAQ</h2>
+        <div class="mt-3 space-y-3">
+          {listing.faq.map((f) => (
+            <details class="rounded-lg border border-slate-200 p-4">
+              <summary class="cursor-pointer font-medium text-slate-700">{f.q}</summary>
+              <p class="mt-2 text-sm text-slate-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mt-12 rounded-xl bg-rose-50 border border-rose-100 p-4 text-sm text-rose-900">
+      <strong>Disclaimer.</strong> These skills are drafting and analysis aids, not professional advice. All output must
+      be reviewed and approved by a qualified professional before use or reliance.
+    </div>
+  </article>
+</Layout>

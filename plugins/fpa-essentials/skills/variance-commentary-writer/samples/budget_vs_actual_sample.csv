@@ -1,0 +1,16 @@
+entity,period,line_item,category,actual,budget,prior_year
+Aurora Components Ltd,2026-05,Revenue,Revenue,4820000,4500000,4310000
+Aurora Components Ltd,2026-05,Cost of Sales,COGS,-2980000,-2700000,-2640000
+Aurora Components Ltd,2026-05,Gross Profit,Gross Profit,1840000,1800000,1670000
+Aurora Components Ltd,2026-05,Sales Commissions,Opex,-241000,-225000,-216000
+Aurora Components Ltd,2026-05,Marketing,Opex,-186000,-150000,-142000
+Aurora Components Ltd,2026-05,Salaries,Opex,-612000,-605000,-580000
+Aurora Components Ltd,2026-05,Travel & Entertainment,Opex,-38000,-30000,-27000
+Aurora Components Ltd,2026-05,IT & Software,Opex,-94000,-92000,-81000
+Aurora Components Ltd,2026-05,Facilities,Opex,-71000,-70000,-69000
+Aurora Components Ltd,2026-05,Professional Fees,Opex,-122000,-60000,-55000
+Aurora Components Ltd,2026-05,Depreciation,Opex,-83000,-83000,-78000
+Aurora Components Ltd,2026-05,Bad Debt Expense,Opex,-45000,-15000,-12000
+Aurora Components Ltd,2026-05,Other Operating Income,Other,29000,10000,8000
+Aurora Components Ltd,2026-05,Interest Expense,Finance,-52000,-50000,-58000
+Aurora Components Ltd,2026-05,Tax Charge,Tax,-79000,-92000,-71000

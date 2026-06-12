@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "slug": "audit-essentials",
+  "scannedAt": "1970-01-01T00:00:00.000Z",
+  "sourceSha": null,
+  "score": 100,
+  "grade": "A",
+  "checks": [
+    {
+      "id": "unicode-invisible",
+      "severity": "high",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "unicode-bidi",
+      "severity": "high",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "injection-lint",
+      "severity": "info",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "executables",
+      "severity": "low",
+      "status": "pass",
+      "files": [],
+      "findings": []
+    },
+    {
+      "id": "frontmatter",
+      "severity": "low",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "mcp-scan",
+      "status": "skipped",
+      "severity": "info",
+      "reason": "not run (enable with --mcp-scan)"
+    }
+  ],
+  "files": {
+    "count": 11,
+    "totalBytes": 65665
+  },
+  "drift": {
+    "pinnedSha": null,
+    "upstreamHeadSha": null,
+    "status": "not-applicable",
+    "checkedAt": "1970-01-01T00:00:00.000Z"
+  },
+  "history": [
+    {
+      "scannedAt": "1970-01-01T00:00:00.000Z",
+      "sha": null,
+      "score": 100,
+      "grade": "A"
+    }
+  ]
+}

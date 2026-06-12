@@ -1,0 +1,42 @@
+---
+import ScanBadge from './ScanBadge.astro';
+interface Props {
+  slug: string;
+  displayName: string;
+  summary: string;
+  tier: string;
+  categories: string[];
+  grade?: string;
+  score?: number;
+  priceEUR?: number;
+  foundingPriceEUR?: number;
+}
+const { slug, displayName, summary, tier, categories, grade, score, priceEUR, foundingPriceEUR } = Astro.props;
+const href = tier === 'paid' ? `/packs/${slug}/` : `/skills/${slug}/`;
+---
+<a
+  href={href}
+  class="group flex flex-col rounded-xl border border-slate-200 p-5 hover:border-[var(--color-brand)] hover:shadow-sm transition"
+  data-categories={categories.join(' ')}
+  data-tier={tier}
+  data-grade={grade ?? ''}
+  data-name={displayName.toLowerCase()}
+>
+  <div class="flex items-start justify-between gap-3">
+    <h3 class="font-semibold text-slate-800 group-hover:text-[var(--color-brand-dark)]">{displayName}</h3>
+    {grade && score != null && <ScanBadge grade={grade} score={score} />}
+  </div>
+  <p class="mt-2 text-sm text-slate-500 flex-1">{summary}</p>
+  <div class="mt-4 flex items-center justify-between">
+    <div class="flex gap-1.5">
+      {categories.slice(0, 2).map((c) => (
+        <span class="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{c}</span>
+      ))}
+    </div>
+    {tier === 'paid' ? (
+      <span class="text-sm font-medium text-[var(--color-brand-dark)]">EUR {foundingPriceEUR ?? priceEUR}</span>
+    ) : (
+      <span class="text-xs font-medium text-emerald-700">Free</span>
+    )}
+  </div>
+</a>

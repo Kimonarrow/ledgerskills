@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { brand } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path for canonical/OG, e.g. "/skills/audit-essentials/" */
+  path?: string;
+  ogTitle?: string;
+  /** JSON-LD objects to embed */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, path = '/', ogTitle, jsonLd = [], noindex = false } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const canonical = site + path;
+const fullTitle = title.includes(brand.brand) ? title : `${title} | ${brand.brand}`;
+const ogImage = `${site}/og/${(path.replace(/^\/|\/$/g, '') || 'home').replace(/\//g, '-')}.png`;
+const year = 2026;
+
+const nav = [
+  { href: '/skills/', label: 'Catalog' },
+  { href: '/packs/', label: 'Premium packs' },
+  { href: '/methodology/', label: 'How we vet' },
+  { href: '/blog/', label: 'Blog' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={ogTitle ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={brand.brand} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title={brand.brand} href={`${site}/rss.xml`} />
+    {jsonLd.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
+    <!-- Cloudflare Web Analytics: paste token at deploy (cookieless, GDPR-friendly) -->
+    <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "SET-AT-DEPLOY"}'></script> -->
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-200">
+      <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="font-bold text-lg tracking-tight text-[var(--color-brand-dark)]">
+          {brand.brand}
+        </a>
+        <nav class="hidden sm:flex items-center gap-6 text-sm text-slate-600">
+          {nav.map((n) => <a href={n.href} class="hover:text-[var(--color-brand-dark)]">{n.label}</a>)}
+        </nav>
+        <a
+          href="/skills/"
+          class="rounded-md bg-[var(--color-brand)] px-3 py-1.5 text-sm font-medium text-white hover:bg-[var(--color-brand-dark)]"
+        >
+          Browse skills
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-500 grid gap-6 sm:grid-cols-3">
+        <div>
+          <div class="font-semibold text-slate-700">{brand.brand}</div>
+          <p class="mt-2 max-w-xs">{brand.tagline}</p>
+        </div>
+        <div class="flex flex-col gap-1">
+          <a href="/skills/" class="hover:text-slate-700">Catalog</a>
+          <a href="/packs/" class="hover:text-slate-700">Premium packs</a>
+          <a href="/methodology/" class="hover:text-slate-700">How we vet skills</a>
+          <a href="/blog/" class="hover:text-slate-700">Blog</a>
+        </div>
+        <div class="flex flex-col gap-1">
+          <a href={`https://github.com/${brand.githubOwner === 'SET-AT-DEPLOY' ? '' : brand.githubOwner}/${brand.publicRepo}`} class="hover:text-slate-700">GitHub</a>
+          <a href="/methodology/#disclaimer" class="hover:text-slate-700">Disclaimer</a>
+          <a href="/methodology/#takedown" class="hover:text-slate-700">Report a skill</a>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">
+        &copy; {year} {brand.brand}. Independent project — not affiliated with or endorsed by Anthropic.
+        "Claude" is a trademark of Anthropic, PBC; used here only to describe compatibility.
+        Every skill is a drafting and analysis aid, not professional advice.
+      </div>
+    </footer>
+  </body>
+</html>

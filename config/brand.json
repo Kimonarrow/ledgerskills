@@ -1,0 +1,17 @@
+{
+  "brand": "LedgerSkills",
+  "marketplaceName": "ledgerskills",
+  "githubOwner": "SET-AT-DEPLOY",
+  "publicRepo": "ledgerskills",
+  "privateRepo": "ledgerskills-pro",
+  "privateMarketplaceName": "ledgerskills-pro",
+  "siteUrl": "https://ledgerskills.pages.dev",
+  "tagline": "Security-vetted Claude Code skills for audit, tax, FP&A and accounting. Tested on real files. No mystery code.",
+  "owner": {
+    "name": "LedgerSkills"
+  },
+  "buttondownUsername": "SET-AT-DEPLOY",
+  "social": {
+    "x": "SET-AT-DEPLOY"
+  }
+}

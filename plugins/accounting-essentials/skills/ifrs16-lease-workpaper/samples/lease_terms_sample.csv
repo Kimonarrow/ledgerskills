@@ -1,0 +1,5 @@
+lease_id,description,lessee,commencement_date,term_months,payment_amount,payment_frequency,payment_timing,annual_ibr,initial_direct_costs,incentives_received,restoration_cost,payment_change_date,payment_change_new_amount
+LSE-001,Warehouse unit B,Aurora Components Ltd,2026-01-01,36,12000,annual,arrears,0.060,1500,0,0,2027-01-01,12600
+LSE-002,Forklift fleet (3 units),Aurora Components Ltd,2026-01-01,48,2500,quarterly,advance,0.055,0,1000,0,,
+LSE-003,City office floor,Northwind Trading BV,2026-04-01,60,9000,monthly,arrears,0.045,4000,0,15000,,
+LSE-004,Delivery van,Northwind Trading BV,2026-07-01,36,650,monthly,arrears,0.070,0,0,0,2027-07-01,710

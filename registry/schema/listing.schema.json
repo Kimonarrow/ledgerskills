@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ledgerskills.dev/schema/listing.schema.json",
+  "title": "LedgerSkills listing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "slug", "name", "displayName", "summary", "description", "type", "categories", "vertical", "pricing", "source", "marketplace", "compatibility", "curation"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "displayName": { "type": "string", "maxLength": 80 },
+    "summary": { "type": "string", "maxLength": 160 },
+    "description": { "type": "string" },
+    "type": { "enum": ["skill", "plugin", "agent", "command-pack", "mcp"] },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["audit", "accounting", "fpa", "tax", "advisory", "documents", "data", "productivity", "meta"] }
+    },
+    "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+    "vertical": { "enum": ["finance", "professional-services", "general"] },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier"],
+      "properties": {
+        "tier": { "enum": ["free", "paid"] },
+        "checkoutUrl": { "type": "string", "format": "uri" },
+        "priceEUR": { "type": "number", "minimum": 0 },
+        "foundingPriceEUR": { "type": "number", "minimum": 0 },
+        "privateRepo": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["first-party", "github", "git-subdir", "private"] },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "path": { "type": "string" },
+        "ref": { "type": "string" },
+        "pinnedSha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "localPath": { "type": "string", "description": "Repo-relative path for first-party/private sources" },
+        "license": { "type": "string" },
+        "author": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["github", "git-subdir"] } } },
+          "then": { "required": ["repo", "pinnedSha", "license"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "git-subdir" } } },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["first-party", "private"] } } },
+          "then": { "required": ["localPath"] }
+        }
+      ]
+    },
+    "marketplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["listed"],
+      "properties": {
+        "listed": { "type": "boolean" },
+        "strict": { "type": "boolean" },
+        "install": { "type": "string" }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claude-code"],
+      "properties": {
+        "claude-code": { "enum": ["tested", "compatible", "incompatible", "unknown"] },
+        "claude-ai": { "enum": ["tested", "compatible", "incompatible", "unknown"] },
+        "codex": { "enum": ["tested", "compatible", "incompatible", "unknown"] },
+        "cursor": { "enum": ["tested", "compatible", "incompatible", "unknown"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "testEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict"],
+      "properties": {
+        "verdict": { "enum": ["pass", "partial", "fail", "untested"] },
+        "inputUsed": { "type": "string" },
+        "outputProduced": { "type": "string" },
+        "minutesTaken": { "type": "number" },
+        "notes": { "type": "string" },
+        "testedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "curation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "addedAt"],
+      "properties": {
+        "status": { "enum": ["listed", "review", "delisted"] },
+        "addedAt": { "type": "string", "format": "date" },
+        "lastReviewedAt": { "type": "string", "format": "date" },
+        "notes": { "type": "string" }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keywords": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "bundledSkills": {
+      "type": "array",
+      "description": "Skills contained in this plugin/pack, for the listing page.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "summary"],
+        "properties": {
+          "name": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["q", "a"],
+        "properties": { "q": { "type": "string" }, "a": { "type": "string" } }
+      }
+    }
+  }
+}

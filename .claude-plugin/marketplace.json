@@ -1,0 +1,187 @@
+{
+  "name": "ledgerskills",
+  "owner": {
+    "name": "LedgerSkills"
+  },
+  "metadata": {
+    "description": "Security-vetted Claude Code skills for audit, tax, FP&A and accounting. Tested on real files. No mystery code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "accounting-essentials",
+      "source": "./plugins/accounting-essentials",
+      "description": "Four free Claude skills for technical accounting and the close — IFRS 16 leases, bank recs, IFRS 15 revenue and a month-end checklist.",
+      "category": "accounting",
+      "license": "MIT",
+      "keywords": [
+        "accounting",
+        "ifrs16",
+        "ifrs15",
+        "leases",
+        "revenue-recognition",
+        "close",
+        "reconciliation"
+      ]
+    },
+    {
+      "name": "advisory-essentials",
+      "source": "./plugins/advisory-essentials",
+      "description": "Two free Claude skills for deal and client work — engagement letter drafting and tailored due-diligence request lists.",
+      "category": "advisory",
+      "license": "MIT",
+      "keywords": [
+        "advisory",
+        "deals",
+        "due-diligence",
+        "engagement-letter",
+        "m&a"
+      ]
+    },
+    {
+      "name": "audit-essentials",
+      "source": "./plugins/audit-essentials",
+      "description": "Five free, security-vetted Claude skills for audit fieldwork — formula auditing, JE testing, sampling, disclosure checks and tie-outs.",
+      "category": "audit",
+      "license": "MIT",
+      "keywords": [
+        "audit",
+        "isa",
+        "journal-entry-testing",
+        "sampling",
+        "ifrs",
+        "excel"
+      ]
+    },
+    {
+      "name": "docx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/docx",
+        "ref": "57546260929473d4e0d1c1bb75297be2fdfa1949"
+      },
+      "description": "Anthropic's production Word skill — create and edit .docx with tracked changes. For memos, technical accounting papers and reports.",
+      "category": "documents",
+      "license": "LicenseRef-Anthropic-Source-Available",
+      "keywords": [
+        "docx",
+        "word",
+        "documents",
+        "memos",
+        "anthropic"
+      ],
+      "strict": false
+    },
+    {
+      "name": "fpa-essentials",
+      "source": "./plugins/fpa-essentials",
+      "description": "Five free Claude skills for FP&A — model linting, DCF review, variance commentary, board-pack summaries and ratio analysis.",
+      "category": "fpa",
+      "license": "MIT",
+      "keywords": [
+        "fpa",
+        "financial-modeling",
+        "dcf",
+        "variance-analysis",
+        "ratios",
+        "board-pack"
+      ]
+    },
+    {
+      "name": "pdf",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/pdf",
+        "ref": "57546260929473d4e0d1c1bb75297be2fdfa1949"
+      },
+      "description": "Anthropic's production PDF skill — extract text and tables, fill forms and generate PDFs. Essential for financial statements, contracts and scanned invoices.",
+      "category": "documents",
+      "license": "LicenseRef-Anthropic-Source-Available",
+      "keywords": [
+        "pdf",
+        "documents",
+        "tables",
+        "forms",
+        "anthropic"
+      ],
+      "strict": false
+    },
+    {
+      "name": "pptx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/pptx",
+        "ref": "57546260929473d4e0d1c1bb75297be2fdfa1949"
+      },
+      "description": "Anthropic's production PowerPoint skill — create and edit .pptx decks. The render layer for board and management packs.",
+      "category": "documents",
+      "license": "LicenseRef-Anthropic-Source-Available",
+      "keywords": [
+        "pptx",
+        "powerpoint",
+        "decks",
+        "board-pack",
+        "anthropic"
+      ],
+      "strict": false
+    },
+    {
+      "name": "skill-creator",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/skill-creator",
+        "ref": "57546260929473d4e0d1c1bb75297be2fdfa1949"
+      },
+      "description": "Anthropic's open-source skill for authoring new Agent Skills. For finance devs and power users building their own skills.",
+      "category": "meta",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skill-creator",
+        "authoring",
+        "meta",
+        "developer",
+        "anthropic"
+      ],
+      "strict": false
+    },
+    {
+      "name": "tax-essentials",
+      "source": "./plugins/tax-essentials",
+      "description": "Three free Claude tax drafting aids - EU VAT determinations, transfer-pricing outlines and VAT invoice checks. Preliminary analysis, verify with an advisor.",
+      "category": "tax",
+      "license": "MIT",
+      "keywords": [
+        "tax",
+        "eu-vat",
+        "vat-directive",
+        "transfer-pricing",
+        "oecd",
+        "invoices"
+      ]
+    },
+    {
+      "name": "xlsx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/xlsx",
+        "ref": "57546260929473d4e0d1c1bb75297be2fdfa1949"
+      },
+      "description": "Anthropic's production Excel skill - read, analyze, create and edit .xlsx workbooks with formulas, formatting and charts. The most finance-relevant skill there.",
+      "category": "documents",
+      "license": "LicenseRef-Anthropic-Source-Available",
+      "keywords": [
+        "excel",
+        "xlsx",
+        "spreadsheet",
+        "documents",
+        "anthropic"
+      ],
+      "strict": false
+    }
+  ]
+}

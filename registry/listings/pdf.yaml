@@ -1,0 +1,51 @@
+schemaVersion: 1
+slug: pdf
+name: pdf
+displayName: pdf (Anthropic)
+summary: Anthropic's production PDF skill — extract text and tables, fill forms and generate PDFs. Essential for financial statements, contracts and scanned invoices.
+description: |
+  The pdf skill is one of Anthropic's document skills. For finance it unlocks
+  the contents of financial statements, contracts, lease agreements and scanned
+  invoices — extracting tables and text Claude can then analyze with the finance
+  skills here. Source-available from Anthropic; we pin it to a reviewed commit
+  and scan it, never rehost it.
+type: skill
+categories: [documents]
+tags: [pdf, documents, tables, forms, anthropic]
+vertical: general
+pricing:
+  tier: free
+source:
+  kind: git-subdir
+  repo: anthropics/skills
+  path: skills/pdf
+  ref: main
+  pinnedSha: "57546260929473d4e0d1c1bb75297be2fdfa1949"
+  license: LicenseRef-Anthropic-Source-Available
+  author:
+    name: Anthropic
+    url: https://github.com/anthropics/skills
+marketplace:
+  listed: true
+  strict: false
+compatibility:
+  claude-code: compatible
+  claude-ai: tested
+  codex: unknown
+  cursor: unknown
+  notes: "Anthropic's own production skill; powers Claude's PDF features on claude.ai."
+testEvidence:
+  verdict: untested
+  notes: "Scanned and SHA-pinned by LedgerSkills; not yet independently workflow-tested by us. Anthropic's production skill."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "Third-party (Anthropic). Source-available — link out and pin, never rehost."
+seo:
+  keywords: [anthropic pdf skill, claude pdf table extraction, claude financial statement pdf, claude code pdf]
+faq:
+  - q: Can it pull tables out of a financial-statement PDF?
+    a: Yes — extracting tables and text is its core use, which you can then feed to the analysis skills here.
+  - q: Is it open source?
+    a: No, source-available from Anthropic. We pin a reviewed commit and link to the original.

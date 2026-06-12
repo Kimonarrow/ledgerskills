@@ -1,0 +1,64 @@
+schemaVersion: 1
+slug: audit-workpaper-suite
+name: audit-workpaper-suite
+displayName: Audit Workpaper Suite
+summary: The rest of the audit file — seven premium Claude skills from materiality to misstatement evaluation, with consistent workpaper formatting.
+description: |
+  Audit Workpaper Suite is the premium pack that picks up where the free Audit
+  Essentials leaves off. Seven connected skills cover a substantive file
+  end-to-end: setting materiality and scope, building substantive analytics,
+  managing AR confirmations, searching for unrecorded liabilities, testing
+  cutoff, evaluating misstatements, and concluding on subsequent events and
+  going concern. Consistent workpaper formatting across all seven. One
+  chargeable hour pays for it.
+type: command-pack
+categories: [audit]
+tags: [audit, isa, materiality, substantive-analytics, confirmations, cutoff, misstatements, going-concern]
+vertical: finance
+pricing:
+  tier: paid
+  priceEUR: 49
+  foundingPriceEUR: 29
+  privateRepo: ledgerskills-pro
+  # checkoutUrl is set at deploy from the Polar product (see docs/DEPLOY.md)
+source:
+  kind: private
+  localPath: ../ledgerskills-pro/plugins/audit-workpaper-suite
+  license: LicenseRef-LedgerSkills-Commercial
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: false
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Delivered via a private marketplace repo; access granted automatically on purchase."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party premium. Built on ISA public methodology; reviewed and scanned clean."
+seo:
+  keywords: [audit workpaper templates claude, substantive analytics ai, isa 530 sampling, audit misstatement evaluation]
+bundledSkills:
+  - name: materiality-and-scoping
+    summary: Overall and performance materiality with documented benchmark rationale and a scoping memo (ISA 320).
+  - name: substantive-analytics-suite
+    summary: Independent expectations for revenue/payroll/expenses with investigation thresholds (ISA 520).
+  - name: ar-confirmation-manager
+    summary: AR confirmation selection, control log, response tracking and alternative procedures (ISA 505).
+  - name: search-unrecorded-liabilities
+    summary: Subsequent-disbursements and unmatched-items testing against recorded payables.
+  - name: cutoff-tester
+    summary: Revenue and purchases cutoff testing around period-end with documented misstatements.
+  - name: misstatement-evaluator
+    summary: Summary of audit differences, projection, iron-curtain vs rollover, conclusion (ISA 450).
+  - name: subsequent-events-going-concern
+    summary: ISA 560 / 570 procedures checklist and conclusion memos.
+faq:
+  - q: How do I get access after buying?
+    a: Checkout invites you to the private repo automatically; accept the email invite, then add the private marketplace in Claude Code. Full steps are in the pack README.
+  - q: Do I get updates?
+    a: Yes — twelve months of updates; the private marketplace auto-syncs in Claude Code.

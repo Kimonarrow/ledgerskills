@@ -1,0 +1,36 @@
+---
+interface Props {
+  compatibility: Record<string, string> & { notes?: string };
+}
+const { compatibility } = Astro.props;
+const targets = [
+  { key: 'claude-code', label: 'Claude Code' },
+  { key: 'claude-ai', label: 'claude.ai' },
+  { key: 'codex', label: 'Codex' },
+  { key: 'cursor', label: 'Cursor' },
+];
+const icon: Record<string, string> = {
+  tested: '✓ tested',
+  compatible: '○ compatible',
+  incompatible: '✕ no',
+  unknown: '– unknown',
+};
+const color: Record<string, string> = {
+  tested: 'text-emerald-700',
+  compatible: 'text-slate-700',
+  incompatible: 'text-rose-600',
+  unknown: 'text-slate-400',
+};
+---
+<div class="flex flex-wrap gap-2">
+  {targets.map((t) => {
+    const v = compatibility[t.key] ?? 'unknown';
+    return (
+      <span class="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 text-xs">
+        <span class="font-medium text-slate-600">{t.label}</span>
+        <span class={color[v]}>{icon[v]}</span>
+      </span>
+    );
+  })}
+</div>
+{compatibility.notes && <p class="mt-2 text-xs text-slate-500">{compatibility.notes}</p>}

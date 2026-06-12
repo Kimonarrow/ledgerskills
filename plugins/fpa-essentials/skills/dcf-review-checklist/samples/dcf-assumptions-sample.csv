@@ -1,0 +1,28 @@
+section,assumption,value,unit,source
+General,Entity,Aurora Components Ltd (fictional),text,Model cover tab
+General,Valuation date,2025-12-31,date,Model cover tab
+General,Reporting currency,EUR,text,Model cover tab
+General,Cash flow basis,Nominal,text,Model cover tab
+General,Discounting convention,Mid-year (explicit) / Year-end (TV),text,DCF tab
+WACC,Risk-free rate (EUR 10Y),2.8,percent,Govt bond screen
+WACC,Equity risk premium,5.5,percent,Market data provider
+WACC,Levered beta,1.10,ratio,Comparable set regression
+WACC,Cost of equity (CAPM),8.85,percent,Computed Rf + beta*ERP
+WACC,Pre-tax cost of debt,4.5,percent,Treasury marginal rate
+WACC,Marginal tax rate,25.0,percent,Statutory rate
+WACC,Post-tax cost of debt,3.38,percent,Computed Kd*(1-t)
+WACC,Equity weight,70.0,percent,Target capital structure
+WACC,Debt weight,30.0,percent,Target capital structure
+WACC,WACC used to discount,7.0,percent,DCF tab (labelled)
+Forecast,Explicit forecast horizon,5,years,DCF tab
+Forecast,Year 5 unlevered FCF,42.0,EUR millions,DCF tab
+Forecast,Year 5 EBITDA,68.0,EUR millions,DCF tab
+Forecast,Terminal-year capex,9.0,EUR millions,DCF tab
+Forecast,Terminal-year D&A,12.5,EUR millions,DCF tab
+TerminalValue,Method,Gordon growth,text,DCF tab
+TerminalValue,Terminal growth rate g,3.0,percent,DCF tab
+TerminalValue,TV as share of EV,78,percent,Computed
+Comparables,Peer median EV/EBITDA,9.0,multiple,Comparable company sheet
+Comparables,Peer range EV/EBITDA,8.0-10.0,multiple,Comparable company sheet
+Output,Enterprise value,640.0,EUR millions,DCF tab
+Output,Equity value,505.0,EUR millions,DCF tab

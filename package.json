@@ -1,0 +1,29 @@
+{
+  "name": "ledgerskills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LedgerSkills — security-vetted Claude Code skills for finance teams. Marketplace, registry, scan pipeline, and website.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-marketplace.mjs",
+    "gen:check": "node scripts/gen-marketplace.mjs --check",
+    "fetch": "node scripts/fetch-sources.mjs",
+    "scan": "node scripts/scan.mjs",
+    "scan:all": "node scripts/scan.mjs --all",
+    "drift": "node scripts/drift.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test:pipeline": "node scripts/scan.mjs --fixture tests/fixtures/bad-skill --expect-fail",
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run build",
+    "preview": "npm --prefix site run preview"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "tar": "^7.4.3",
+    "yaml": "^2.7.0"
+  }
+}

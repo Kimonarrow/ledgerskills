@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "slug": "docx",
+  "scannedAt": "1970-01-01T00:00:00.000Z",
+  "sourceSha": "57546260929473d4e0d1c1bb75297be2fdfa1949",
+  "score": 85,
+  "grade": "B",
+  "checks": [
+    {
+      "id": "unicode-invisible",
+      "severity": "high",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "unicode-bidi",
+      "severity": "high",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "injection-lint",
+      "severity": "medium",
+      "status": "warn",
+      "findings": [
+        {
+          "file": "SKILL.md",
+          "line": 537,
+          "rule": "hidden-html-comment-imperative",
+          "severity": "medium",
+          "excerpt": "<!-- Comment markers are direct children of w:p, never inside w:r -->"
+        },
+        {
+          "file": "scripts\\accept_changes.py",
+          "line": 68,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "result = subprocess.run("
+        },
+        {
+          "file": "scripts\\accept_changes.py",
+          "line": 76,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "except subprocess.TimeoutExpired:"
+        },
+        {
+          "file": "scripts\\accept_changes.py",
+          "line": 99,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "subprocess.run("
+        },
+        {
+          "file": "scripts\\office\\soffice.py",
+          "line": 14,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "subprocess.run([\"soffice\", ...], env=env)"
+        },
+        {
+          "file": "scripts\\office\\soffice.py",
+          "line": 35,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "def run_soffice(args: list[str], **kwargs) -> subprocess.CompletedProcess:"
+        },
+        {
+          "file": "scripts\\office\\soffice.py",
+          "line": 37,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "return subprocess.run([\"soffice\"] + args, env=env, **kwargs)"
+        },
+        {
+          "file": "scripts\\office\\soffice.py",
+          "line": 59,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "subprocess.run("
+        },
+        {
+          "file": "scripts\\office\\validators\\redlining.py",
+          "line": 138,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "result = subprocess.run("
+        },
+        {
+          "file": "scripts\\office\\validators\\redlining.py",
+          "line": 167,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "result = subprocess.run("
+        },
+        {
+          "file": "scripts\\office\\validators\\redlining.py",
+          "line": 193,
+          "rule": "dynamic-eval",
+          "severity": "info",
+          "excerpt": "except (subprocess.CalledProcessError, FileNotFoundError, Exception):"
+        }
+      ]
+    },
+    {
+      "id": "executables",
+      "severity": "info",
+      "status": "info",
+      "files": [
+        "scripts\\__init__.py",
+        "scripts\\accept_changes.py",
+        "scripts\\comment.py",
+        "scripts\\office\\helpers\\__init__.py",
+        "scripts\\office\\helpers\\merge_runs.py",
+        "scripts\\office\\helpers\\simplify_redlines.py",
+        "scripts\\office\\pack.py",
+        "scripts\\office\\soffice.py",
+        "scripts\\office\\unpack.py",
+        "scripts\\office\\validate.py",
+        "scripts\\office\\validators\\__init__.py",
+        "scripts\\office\\validators\\base.py",
+        "scripts\\office\\validators\\docx.py",
+        "scripts\\office\\validators\\pptx.py",
+        "scripts\\office\\validators\\redlining.py"
+      ],
+      "findings": []
+    },
+    {
+      "id": "frontmatter",
+      "severity": "low",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "mcp-scan",
+      "status": "skipped",
+      "severity": "info",
+      "reason": "not run (enable with --mcp-scan)"
+    }
+  ],
+  "files": {
+    "count": 61,
+    "totalBytes": 1121303
+  },
+  "drift": {
+    "pinnedSha": "57546260929473d4e0d1c1bb75297be2fdfa1949",
+    "upstreamHeadSha": null,
+    "status": "unknown",
+    "checkedAt": "1970-01-01T00:00:00.000Z"
+  },
+  "history": [
+    {
+      "scannedAt": "1970-01-01T00:00:00.000Z",
+      "sha": "57546260929473d4e0d1c1bb75297be2fdfa1949",
+      "score": 0,
+      "grade": "F"
+    },
+    {
+      "scannedAt": "1970-01-01T00:00:00.000Z",
+      "sha": "57546260929473d4e0d1c1bb75297be2fdfa1949",
+      "score": 85,
+      "grade": "B"
+    }
+  ]
+}

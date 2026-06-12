@@ -1,0 +1,31 @@
+---
+interface Props { command: string; label?: string; }
+const { command, label } = Astro.props;
+---
+<div class="install-cmd">
+  {label && <div class="text-xs font-medium text-slate-500 mb-1">{label}</div>}
+  <div class="flex items-stretch gap-2">
+    <code class="flex-1 rounded-md bg-slate-900 text-slate-100 px-3 py-2 text-sm font-mono overflow-x-auto whitespace-nowrap">{command}</code>
+    <button
+      type="button"
+      class="copy-btn shrink-0 rounded-md border border-slate-300 px-3 text-sm text-slate-600 hover:bg-slate-50"
+      data-cmd={command}
+      aria-label="Copy command"
+    >Copy</button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const cmd = btn.getAttribute('data-cmd') || '';
+      try {
+        await navigator.clipboard.writeText(cmd);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = prev), 1500);
+      } catch {
+        /* clipboard blocked; no-op */
+      }
+    });
+  });
+</script>

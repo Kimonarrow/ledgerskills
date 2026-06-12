@@ -1,0 +1,7 @@
+{
+  "name": "audit-essentials",
+  "version": "1.0.0",
+  "description": "Free audit fieldwork skills for Claude: Excel formula auditing, journal-entry testing, sampling memos, IFRS disclosure checklists and FS tie-outs. Drafting/analysis aids — not professional advice.",
+  "author": { "name": "LedgerSkills" },
+  "license": "MIT"
+}

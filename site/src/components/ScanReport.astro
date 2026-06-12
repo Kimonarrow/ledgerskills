@@ -1,0 +1,80 @@
+---
+interface Check {
+  id: string;
+  status: string;
+  severity?: string;
+  reason?: string;
+  files?: string[];
+  findings?: { file: string; line?: number; rule: string; severity?: string; excerpt?: string }[];
+}
+interface Props { checks: Check[]; }
+const { checks } = Astro.props;
+
+const CHECK_LABELS: Record<string, string> = {
+  'unicode-invisible': 'Invisible / zero-width characters',
+  'unicode-bidi': 'Bidirectional control characters',
+  'injection-lint': 'Prompt-injection & suspicious patterns',
+  executables: 'Bundled scripts & executables',
+  frontmatter: 'SKILL.md frontmatter validity',
+  'mcp-scan': 'MCP scan (Invariant Labs)',
+};
+const statusStyle: Record<string, string> = {
+  pass: 'text-emerald-700 bg-emerald-50',
+  warn: 'text-amber-700 bg-amber-50',
+  fail: 'text-rose-700 bg-rose-50',
+  info: 'text-sky-700 bg-sky-50',
+  skipped: 'text-slate-500 bg-slate-50',
+};
+---
+<div class="rounded-lg border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-slate-500 text-left">
+      <tr>
+        <th class="px-4 py-2 font-medium">Check</th>
+        <th class="px-4 py-2 font-medium">Result</th>
+        <th class="px-4 py-2 font-medium">Detail</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {checks.map((c) => {
+        const actionable = (c.findings ?? []).filter((f) => (f.severity ?? c.severity) !== 'info');
+        const info = (c.findings ?? []).filter((f) => (f.severity ?? c.severity) === 'info');
+        return (
+          <tr class="align-top">
+            <td class="px-4 py-2 font-medium text-slate-700">{CHECK_LABELS[c.id] ?? c.id}</td>
+            <td class="px-4 py-2">
+              <span class={`inline-block rounded px-2 py-0.5 text-xs font-semibold uppercase ${statusStyle[c.status] ?? 'bg-slate-50 text-slate-600'}`}>
+                {c.status}
+              </span>
+            </td>
+            <td class="px-4 py-2 text-slate-600">
+              {c.reason && <div>{c.reason}</div>}
+              {actionable.length > 0 && (
+                <details>
+                  <summary class="cursor-pointer text-slate-700">{actionable.length} finding(s) to review</summary>
+                  <ul class="mt-1 space-y-1">
+                    {actionable.slice(0, 12).map((f) => (
+                      <li class="font-mono text-xs text-slate-500">
+                        <span class="text-rose-600">{f.severity ?? c.severity}</span> {f.rule} — {f.file}{f.line ? `:${f.line}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {actionable.length === 0 && info.length > 0 && (
+                <span class="text-xs text-sky-700">{info.length} capability note(s) (e.g. bundled code)</span>
+              )}
+              {actionable.length === 0 && info.length === 0 && c.status === 'pass' && (
+                <span class="text-xs text-slate-400">No issues found</span>
+              )}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<p class="mt-2 text-xs text-slate-400">
+  Scanned, not certified. A grade reflects automated checks plus human review — it does not guarantee safety.
+  See <a href="/methodology/" class="underline">our methodology</a>.
+</p>

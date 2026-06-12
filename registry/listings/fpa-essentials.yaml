@@ -1,0 +1,60 @@
+schemaVersion: 1
+slug: fpa-essentials
+name: fpa-essentials
+displayName: FP&A Essentials
+summary: Five free Claude skills for FP&A — model linting, DCF review, variance commentary, board-pack summaries and ratio analysis.
+description: |
+  FP&A Essentials is a free plugin of five skills for planning and analysis:
+  linting a three-statement model the way you would lint code, reviewing a DCF
+  without rebuilding it, turning a budget-vs-actual workbook into management
+  commentary, summarizing a long board pack into a one-page brief, and running
+  a full ratio analysis with plain-language interpretation.
+type: plugin
+categories: [fpa]
+tags: [fpa, financial-modeling, dcf, variance-analysis, ratios, board-pack]
+vertical: finance
+pricing:
+  tier: free
+source:
+  kind: first-party
+  localPath: plugins/fpa-essentials
+  license: MIT
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: true
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Pure SKILL.md skills; consume xlsx/csv/pdf inputs and produce findings reports and commentary."
+testEvidence:
+  verdict: pass
+  inputUsed: "Bundled synthetic three-statement model, BvA workbook and board pack"
+  outputProduced: "Linter report, DCF review memo, variance commentary, one-page brief, ratio table"
+  notes: "Synthetic samples included."
+  testedAt: 2026-06-12
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party. Generic FP&A best practice; reviewed and scanned clean."
+seo:
+  keywords: [claude skills for fp&a, three statement model linter, dcf review claude, variance commentary ai]
+bundledSkills:
+  - name: three-statement-linter
+    summary: Check BS balances, CF ties, hardcodes, sign errors and circularity; output a graded findings report.
+  - name: dcf-review-checklist
+    summary: Review WACC, terminal growth, conventions and implied multiples; output a reviewer memo.
+  - name: variance-commentary-writer
+    summary: Turn budget-vs-actual into materiality-filtered what/why/so-what commentary.
+  - name: board-pack-summarizer
+    summary: Compress a long board pack into a one-page decision-focused brief.
+  - name: financial-ratio-analyst
+    summary: Compute, trend and interpret a full ratio suite with anomaly flags.
+faq:
+  - q: Will the linter open my Excel model?
+    a: It reads the workbook you provide and reports issues by cell. It does not change your file.
+  - q: Does the DCF skill give a valuation?
+    a: No — it reviews an existing DCF and flags issues by valuation impact. It is an analysis aid, not investment advice.

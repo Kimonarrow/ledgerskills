@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import EmailCapture from '../../components/EmailCapture.astro';
+import { getPaidListings } from '../../lib/catalog';
+
+const packs = await getPaidListings();
+---
+<Layout
+  title="Premium packs — deeper Claude skills for finance"
+  description="Premium LedgerSkills packs: the Audit Workpaper Suite and the FP&A Monthly Close Toolkit. Deeper, connected skill sets delivered via a private marketplace on purchase."
+  path="/packs/"
+>
+  <section class="mx-auto max-w-5xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">Premium packs</h1>
+    <p class="mt-2 text-slate-600 max-w-2xl">
+      The free catalog covers the individual procedures. The premium packs are the connected sets —
+      deeper methodology, more edge cases, and consistent workpaper output across every skill. Buy once,
+      get a private-repo invite automatically, and updates for twelve months.
+    </p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      {packs.map((i) => (
+        <div class="rounded-xl border border-slate-200 p-6">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-xl font-semibold text-slate-900">{i.listing.displayName}</h2>
+            <span class="text-sm font-medium text-[var(--color-brand-dark)]">
+              EUR {i.listing.pricing.foundingPriceEUR ?? i.listing.pricing.priceEUR}
+            </span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600">{i.listing.summary}</p>
+          <ul class="mt-4 space-y-1 text-sm text-slate-500">
+            {(i.listing.bundledSkills ?? []).map((s) => <li>• <code class="text-xs">{s.name}</code></li>)}
+          </ul>
+          <a href={`/packs/${i.slug}/`} class="mt-5 inline-block rounded-md bg-[var(--color-brand)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-dark)]">
+            View pack →
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12"><EmailCapture /></div>
+  </section>
+</Layout>

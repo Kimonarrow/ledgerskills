@@ -1,0 +1,7 @@
+{
+  "name": "advisory-essentials",
+  "version": "1.0.0",
+  "description": "Free advisory skills for Claude: due-diligence request lists and engagement letter drafting. Drafting/analysis aids — not professional advice.",
+  "author": { "name": "LedgerSkills" },
+  "license": "MIT"
+}

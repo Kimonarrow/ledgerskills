@@ -1,0 +1,6 @@
+invoice_id,issue_date,supply_date,supplier_name,supplier_vat,customer_name,customer_vat,description,net_amount,vat_rate,vat_amount,gross_amount,currency,special_mention
+INV-1001,2026-01-12,2026-01-10,Aurora Components Ltd,DE123456789,Riverbend Manufacturing GmbH,DE987654321,Steel brackets qty 200,1000.00,19,190.00,1190.00,EUR,
+INV-1002,2026-01-14,2026-01-14,Northwind Trading BV,NL123456789B01,Riverbend Manufacturing GmbH,DE987654321,Packaging materials qty 50,500.00,21,95.00,595.00,EUR,
+INV-1003,2026-01-18,2026-01-16,Helios Software GmbH,,Riverbend Manufacturing GmbH,DE987654321,Annual software licence,2400.00,19,456.00,2856.00,EUR,
+INV-1004,2026-01-20,2026-01-19,Meridian Logistics SARL,FR40303265045,Riverbend Manufacturing GmbH,DE987654321,Cross-border freight services,400.00,21,84.00,484.00,EUR,reverse charge
+INV-1001,2026-01-22,2026-01-21,Borealis Energy AS,NO974760673MVA,Riverbend Manufacturing GmbH,DE987654321,Electricity supply Jan 2026,750.00,25,187.50,937.50,EUR,

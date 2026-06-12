@@ -1,0 +1,22 @@
+entity,period,standard,para,requirement,status,note
+Aurora Components Ltd,2025-12-31,IAS 1,1.16,Explicit statement of compliance with IFRS,present,Stated in basis-of-preparation note
+Aurora Components Ltd,2025-12-31,IAS 1,1.10,Complete set of statements with comparatives,present,All five statements and prior year shown
+Aurora Components Ltd,2025-12-31,IAS 1,1.117,Material accounting policy information,partial,Some policies are generic boilerplate
+Aurora Components Ltd,2025-12-31,IAS 1,1.122,Significant judgements,present,Revenue timing and lease term disclosed
+Aurora Components Ltd,2025-12-31,IAS 1,1.125,Sources of estimation uncertainty,partial,ECL noted but no sensitivity given
+Aurora Components Ltd,2025-12-31,IAS 1,1.134,Capital management,present,Gearing target disclosed
+Aurora Components Ltd,2025-12-31,IAS 7,7.10,Cash flows split operating/investing/financing,present,Indirect method used
+Aurora Components Ltd,2025-12-31,IAS 7,7.45,Cash and cash equivalents reconciled,present,Reconciles to balance sheet
+Aurora Components Ltd,2025-12-31,IAS 7,7.44A,Financing liabilities reconciliation,partial,Cash movements only - no non-cash column
+Aurora Components Ltd,2025-12-31,IAS 7,7.31,Interest and dividends disclosed separately,present,Shown in operating section
+Aurora Components Ltd,2025-12-31,IFRS 7,7.8,Categories and carrying amounts,present,Disclosed in financial-instruments note
+Aurora Components Ltd,2025-12-31,IFRS 7,7.35F,Credit risk and ECL approach,partial,ECL stated but staging not explained
+Aurora Components Ltd,2025-12-31,IFRS 7,7.39,Liquidity maturity analysis,absent,No contractual maturity table
+Aurora Components Ltd,2025-12-31,IFRS 7,7.40,Market risk sensitivity analysis,present,FX and interest sensitivity given
+Aurora Components Ltd,2025-12-31,IFRS 15,15.114,Disaggregation of revenue,partial,Single revenue line only
+Aurora Components Ltd,2025-12-31,IFRS 15,15.116,Contract balances movement,present,Contract liabilities reconciled
+Aurora Components Ltd,2025-12-31,IFRS 15,15.123,Significant judgements on timing,present,Over-time vs point-in-time disclosed
+Aurora Components Ltd,2025-12-31,IFRS 16,16.53j,Right-of-use assets by class,present,Property and equipment classes shown
+Aurora Components Ltd,2025-12-31,IFRS 16,16.53b,Interest expense on lease liabilities,present,Disclosed in finance costs note
+Aurora Components Ltd,2025-12-31,IFRS 16,16.58,Lease liability maturity analysis,present,Maturity bands provided
+Aurora Components Ltd,2025-12-31,IFRS 16,16.53g,Total cash outflow for leases,absent,Not disclosed

@@ -1,0 +1,54 @@
+schemaVersion: 1
+slug: advisory-essentials
+name: advisory-essentials
+displayName: Advisory Essentials
+summary: Two free Claude skills for deal and client work — engagement letter drafting and tailored due-diligence request lists.
+description: |
+  Advisory Essentials is a free plugin of two skills for advisory and deal
+  work: drafting a clean first-pass engagement / scoping letter with standard
+  generic caveat blocks, and generating a tailored financial due-diligence
+  information request list sequenced by priority. Generic professional
+  templates only — never any firm's proprietary wording.
+type: plugin
+categories: [advisory]
+tags: [advisory, deals, due-diligence, engagement-letter, m&a]
+vertical: professional-services
+pricing:
+  tier: free
+source:
+  kind: first-party
+  localPath: plugins/advisory-essentials
+  license: MIT
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: true
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Pure SKILL.md skills; produce letter drafts and request-list trackers."
+testEvidence:
+  verdict: pass
+  inputUsed: "Bundled synthetic deal parameters"
+  outputProduced: "Engagement letter draft, prioritized DD request list"
+  notes: "Synthetic samples included."
+  testedAt: 2026-06-12
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party. Generic professional templates; reviewed and scanned clean."
+seo:
+  keywords: [engagement letter template claude, due diligence request list, claude advisory skills, m&a dd checklist ai]
+bundledSkills:
+  - name: engagement-letter-drafter
+    summary: Draft a scoping/engagement letter with generic limitation-of-liability and independence caveats.
+  - name: due-diligence-request-list
+    summary: Generate a prioritized financial DD request list by deal type, industry and size.
+faq:
+  - q: Are the letter templates from a specific firm?
+    a: No. They are generic professional drafts. Have legal review the limitation-of-liability and engagement terms before use.
+  - q: Can I customise the DD list?
+    a: Yes — it adapts to deal type, industry and size, and you can prune or extend it.

@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { loadCategories, CATEGORY_ORDER } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  const cats = CATEGORY_ORDER.filter((c) => catalog.some((i) => i.listing.categories.includes(c)));
+  return cats.map((category) => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const categories = loadCategories();
+const meta = categories[category!] ?? { title: category, blurb: '' };
+const catalog = await getCatalog();
+const items = catalog.filter((i) => i.listing.categories.includes(category!));
+---
+<Layout
+  title={`${meta.title} — Claude skills for finance`}
+  description={meta.blurb || `Security-vetted Claude skills in the ${category} category.`}
+  path={`/categories/${category}/`}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <nav class="text-sm text-slate-400 mb-4"><a href="/skills/" class="hover:underline">Catalog</a> / {meta.title}</nav>
+    <h1 class="text-3xl font-bold text-slate-900">{meta.title}</h1>
+    <p class="mt-2 text-slate-600 max-w-2xl">{meta.blurb}</p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((i) => (
+        <ListingCard
+          slug={i.slug}
+          displayName={i.listing.displayName}
+          summary={i.listing.summary}
+          tier={i.listing.pricing.tier}
+          categories={i.listing.categories}
+          grade={i.scan?.grade}
+          score={i.scan?.score}
+          priceEUR={i.listing.pricing.priceEUR}
+          foundingPriceEUR={i.listing.pricing.foundingPriceEUR}
+        />
+      ))}
+    </div>
+  </section>
+</Layout>

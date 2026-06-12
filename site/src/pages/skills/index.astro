@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { loadCategories, CATEGORY_ORDER } from '../../lib/data';
+
+const catalog = await getCatalog();
+const categories = loadCategories();
+const presentCats = CATEGORY_ORDER.filter((c) => catalog.some((i) => i.listing.categories.includes(c)));
+---
+<Layout
+  title="Catalog — vetted Claude skills for finance"
+  description="Browse every security-scanned, SHA-pinned Claude skill for audit, tax, FP&A, accounting and advisory. Filter by category, price and scan grade."
+  path="/skills/"
+>
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">The catalog</h1>
+    <p class="mt-2 text-slate-600 max-w-2xl">
+      {catalog.length} curated listings. Every one is scanned and pinned; finance skills are tested on real files.
+      Use the filters to narrow down.
+    </p>
+
+    <!-- Filters -->
+    <div class="mt-6 flex flex-wrap gap-3 items-center">
+      <input
+        id="search"
+        type="search"
+        placeholder="Search skills…"
+        class="rounded-md border border-slate-300 px-3 py-2 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
+      />
+      <select id="category" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+        <option value="">All categories</option>
+        {presentCats.map((c) => <option value={c}>{categories[c]?.title ?? c}</option>)}
+      </select>
+      <select id="tier" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+        <option value="">Free &amp; paid</option>
+        <option value="free">Free</option>
+        <option value="paid">Premium</option>
+      </select>
+    </div>
+
+    <div id="grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {catalog.map((i) => (
+        <ListingCard
+          slug={i.slug}
+          displayName={i.listing.displayName}
+          summary={i.listing.summary}
+          tier={i.listing.pricing.tier}
+          categories={i.listing.categories}
+          grade={i.scan?.grade}
+          score={i.scan?.score}
+          priceEUR={i.listing.pricing.priceEUR}
+          foundingPriceEUR={i.listing.pricing.foundingPriceEUR}
+        />
+      ))}
+    </div>
+    <p id="empty" class="mt-8 text-slate-400 hidden">No skills match those filters.</p>
+  </section>
+
+  <script>
+    const search = document.getElementById('search');
+    const category = document.getElementById('category');
+    const tier = document.getElementById('tier');
+    const cards = Array.from(document.querySelectorAll('#grid > a'));
+    const empty = document.getElementById('empty');
+    function apply() {
+      const q = (search?.value || '').toLowerCase().trim();
+      const cat = category?.value || '';
+      const t = tier?.value || '';
+      let shown = 0;
+      cards.forEach((card) => {
+        const name = card.getAttribute('data-name') || '';
+        const cats = (card.getAttribute('data-categories') || '').split(' ');
+        const cardTier = card.getAttribute('data-tier') || '';
+        const match = (!q || name.includes(q)) && (!cat || cats.includes(cat)) && (!t || cardTier === t);
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (empty) empty.classList.toggle('hidden', shown > 0);
+    }
+    [search, category, tier].forEach((el) => {
+      el?.addEventListener('input', apply);
+      el?.addEventListener('change', apply);
+    });
+  </script>
+</Layout>

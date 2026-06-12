@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EmailCapture from '../../components/EmailCapture.astro';
+import { getCollection, render } from 'astro:content';
+import { brand } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  author: { '@type': 'Organization', name: brand.brand },
+}];
+---
+<Layout title={post.data.title} description={post.data.description} path={`/blog/${post.id}/`} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <nav class="text-sm text-slate-400 mb-4"><a href="/blog/" class="hover:underline">Blog</a></nav>
+    <h1 class="text-3xl font-bold text-slate-900">{post.data.title}</h1>
+    <p class="mt-2 text-xs text-slate-400">{post.data.pubDate.toISOString().slice(0, 10)}</p>
+    <div class="mt-8 prose-ls max-w-none">
+      <Content />
+    </div>
+    <div class="mt-12"><EmailCapture /></div>
+  </article>
+</Layout>

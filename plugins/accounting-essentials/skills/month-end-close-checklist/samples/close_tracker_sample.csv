@@ -1,0 +1,16 @@
+task_id,phase,task,owner,due_wd,depends_on,status,materiality_threshold,evidence_ref,notes
+PRE-01,Pre-close,Stop AP invoice and AR billing entry; import bank feed,AP Clerk,WD+1,,Not started,,bank_feed_jun.csv,Lock prior period in ERP
+PRE-02,Prepayments,Release 1/12 of annual software license to June expense,Accountant,WD+2,PRE-01,Not started,,prepay_schedule.xlsx,Closing balance carried forward
+PRE-03,Prepayments,Post IFRS 16 office lease depreciation and interest unwind,Accountant,WD+2,PRE-01,Not started,,lease_schedule.xlsx,Right-of-use asset and lease liability
+ACC-01,Accruals,Accrue GRNI for goods received not invoiced from Northwind,Accountant,WD+2,PRE-01,Not started,GBP 500,grni_listing.csv,Match to goods-received notes
+ACC-02,Accruals,Accrue June external audit fees,Accountant,WD+2,PRE-01,Not started,,audit_engagement_quote.pdf,IAS 37 estimate basis documented
+ACC-03,Accruals,Reverse prior-month utilities accrual now invoiced,Accountant,WD+2,PRE-01,Not started,,utilities_invoice_jun.pdf,Avoid double counting
+REC-01,Reconciliations,Reconcile GL cash to bank statement,Accountant,WD+3,PRE-01,Not started,GBP 500,bank_rec_jun.xlsx,Uncleared payment GBP 4120 clears next WD+1
+REC-02,Reconciliations,Reconcile AP aging to control account,AP Clerk,WD+3,ACC-01;ACC-03,Not started,GBP 500,ap_aging_jun.csv,Investigate AP debit balances
+REC-03,Reconciliations,Reconcile fixed asset register to GL and post depreciation,Accountant,WD+3,PRE-01,Not started,GBP 500,fa_register_jun.xlsx,Confirm additions and disposals
+IC-01,Intercompany,Match Aurora IC receivable to Northwind IC payable,Group Accountant,WD+3,REC-01,Not started,EUR 250,ic_recon_jun.xlsx,EUR 1200 timing diff traced and cleared
+CUT-01,Cutoff,Test sales and purchase cutoff around period-end,Accountant,WD+3,ACC-01,Not started,,cutoff_test_jun.xlsx,Move 30-Jun invoice shipped 2-Jul to July
+FX-01,FX,Revalue EUR monetary assets and liabilities at closing rate,Group Accountant,WD+4,IC-01;CUT-01,Not started,,fx_reval_jun.xlsx,IAS 21; non-monetary items at historical cost
+POST-01,Posting,Post all close journals and run draft trial balance,Accountant,WD+4,FX-01,Not started,,journal_log_jun.xlsx,Confirm debits equal credits; suspense nil
+REV-01,Review,Analytical review actual vs prior and budget,Controller,WD+5,POST-01,Not started,10% or GBP 1000,variance_analysis_jun.xlsx,Explain professional fees variance
+SGN-01,Sign-off,Approve close and lock period; archive close file,Controller,WD+5,REV-01,Not started,,close_file_jun.zip,Record approver and open items

@@ -1,0 +1,12 @@
+---
+import { gradeColor } from '../lib/data';
+interface Props { grade: string; score: number; size?: 'sm' | 'lg'; }
+const { grade, score, size = 'sm' } = Astro.props;
+const cls = gradeColor(grade);
+const dims = size === 'lg' ? 'text-2xl px-4 py-2' : 'text-xs px-2 py-0.5';
+---
+<a href="/methodology/" title="Security scan grade — see how we vet skills"
+   class={`inline-flex items-center gap-1.5 rounded-full font-semibold ring-1 ring-inset ${cls} ${dims}`}>
+  <span>Scan {grade}</span>
+  <span class="opacity-70 font-normal">{score}/100</span>
+</a>

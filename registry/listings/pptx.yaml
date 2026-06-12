@@ -1,0 +1,50 @@
+schemaVersion: 1
+slug: pptx
+name: pptx
+displayName: pptx (Anthropic)
+summary: Anthropic's production PowerPoint skill — create and edit .pptx decks. The render layer for board and management packs.
+description: |
+  The pptx skill is one of Anthropic's document skills. For finance it renders
+  the deck: pair it with the Board Pack Summarizer or the premium Management
+  Deck Builder to turn analysis into board-ready slides. Source-available from
+  Anthropic; pinned and scanned by us, never rehosted.
+type: skill
+categories: [documents]
+tags: [pptx, powerpoint, decks, board-pack, anthropic]
+vertical: general
+pricing:
+  tier: free
+source:
+  kind: git-subdir
+  repo: anthropics/skills
+  path: skills/pptx
+  ref: main
+  pinnedSha: "57546260929473d4e0d1c1bb75297be2fdfa1949"
+  license: LicenseRef-Anthropic-Source-Available
+  author:
+    name: Anthropic
+    url: https://github.com/anthropics/skills
+marketplace:
+  listed: true
+  strict: false
+compatibility:
+  claude-code: compatible
+  claude-ai: tested
+  codex: unknown
+  cursor: unknown
+  notes: "Anthropic's own production skill; powers Claude's PowerPoint features on claude.ai."
+testEvidence:
+  verdict: untested
+  notes: "Scanned and SHA-pinned by LedgerSkills; not yet independently workflow-tested by us. Anthropic's production skill."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "Third-party (Anthropic). Source-available — link out and pin, never rehost."
+seo:
+  keywords: [anthropic pptx skill, claude powerpoint skill, claude board deck, claude code pptx]
+faq:
+  - q: Can it build a board deck from my analysis?
+    a: It renders slides; combine it with the Board Pack Summarizer (free) or Management Deck Builder (premium) for the content and structure.
+  - q: Is it open source?
+    a: No, source-available from Anthropic. We pin and link to the original.

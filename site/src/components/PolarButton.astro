@@ -1,0 +1,23 @@
+---
+interface Props { checkoutUrl?: string; priceEUR?: number; foundingPriceEUR?: number; }
+const { checkoutUrl, priceEUR, foundingPriceEUR } = Astro.props;
+const live = !!checkoutUrl;
+---
+<div>
+  {foundingPriceEUR && priceEUR && foundingPriceEUR < priceEUR && (
+    <p class="text-sm text-slate-500 mb-1">
+      <span class="font-semibold text-[var(--color-brand-dark)]">Founding price EUR {foundingPriceEUR}</span>
+      <span class="line-through ml-2">EUR {priceEUR}</span>
+      <span class="ml-2 text-xs">(first 25 buyers)</span>
+    </p>
+  )}
+  <a
+    href={live ? checkoutUrl : '#'}
+    class={`inline-block rounded-md px-5 py-2.5 font-medium text-white ${live ? 'bg-[var(--color-brand)] hover:bg-[var(--color-brand-dark)]' : 'bg-slate-300 cursor-not-allowed'}`}
+    aria-disabled={!live}
+  >
+    {live ? `Buy now — EUR ${foundingPriceEUR ?? priceEUR}` : 'Checkout opens at launch'}
+  </a>
+  {!live && <p class="mt-2 text-xs text-amber-600">Set the Polar checkout URL in the listing YAML at deploy.</p>}
+  <p class="mt-2 text-xs text-slate-400">Secure checkout via Polar (merchant of record; EU VAT handled). Access granted automatically by GitHub invite.</p>
+</div>

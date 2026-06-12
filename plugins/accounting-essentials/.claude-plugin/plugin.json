@@ -1,0 +1,7 @@
+{
+  "name": "accounting-essentials",
+  "version": "1.0.0",
+  "description": "Free technical accounting and close skills for Claude: IFRS 16 lease workpapers, bank reconciliations, IFRS 15 revenue memos and month-end close checklists. Drafting/analysis aids — not professional advice.",
+  "author": { "name": "LedgerSkills" },
+  "license": "MIT"
+}

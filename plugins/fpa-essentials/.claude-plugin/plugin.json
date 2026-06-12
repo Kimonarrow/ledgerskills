@@ -1,0 +1,7 @@
+{
+  "name": "fpa-essentials",
+  "version": "1.0.0",
+  "description": "Free FP&A skills for Claude: three-statement model linting, DCF review checklists, variance commentary, board-pack summaries and ratio analysis. Drafting/analysis aids — not professional advice.",
+  "author": { "name": "LedgerSkills" },
+  "license": "MIT"
+}

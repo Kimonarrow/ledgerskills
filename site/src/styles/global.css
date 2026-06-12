@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f172a;
+  --color-brand: #0b6b5a;
+  --color-brand-dark: #075344;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #ffffff;
+}
+
+/* Pagefind UI tweaks to match the brand */
+:root {
+  --pagefind-ui-primary: var(--color-brand);
+  --pagefind-ui-font: var(--font-sans);
+  --pagefind-ui-border-radius: 0.5rem;
+}
+
+.prose-ls :is(h2) {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.prose-ls :is(h3) {
+  margin-top: 1.25rem;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.prose-ls p,
+.prose-ls ul,
+.prose-ls ol {
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+}
+.prose-ls ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-ls ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-ls a {
+  color: var(--color-brand-dark);
+  text-decoration: underline;
+}
+.prose-ls code {
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+.prose-ls pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.prose-ls pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.prose-ls blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding-left: 1rem;
+  color: #475569;
+  margin-bottom: 1rem;
+}

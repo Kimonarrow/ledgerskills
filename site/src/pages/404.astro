@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Not found" description="That page does not exist." path="/404/" noindex={true}>
+  <section class="mx-auto max-w-3xl px-4 py-24 text-center">
+    <h1 class="text-4xl font-bold text-slate-900">404</h1>
+    <p class="mt-3 text-slate-600">That page does not exist. Try the catalog.</p>
+    <a href="/skills/" class="mt-6 inline-block rounded-md bg-[var(--color-brand)] px-5 py-3 font-medium text-white hover:bg-[var(--color-brand-dark)]">Browse skills</a>
+  </section>
+</Layout>

@@ -1,0 +1,25 @@
+field,value
+practitioner_name,Meridian Advisory Partners (fictional)
+client_legal_name,Aurora Components Ltd (fictional)
+client_contact,A. Director - Head of Finance
+service_type,FP&A driver-based budgeting and forecasting model build
+scope_included,Build 36-month driver-based three-statement model; define revenue and cost drivers; scenario toggles
+scope_excluded,Statutory audit; tax filing or advice; business or asset valuation; bookkeeping
+deliverables,Working Excel model; assumptions log; one-page methodology memo
+reporting_framework,IFRS for SMEs (presentation basis for outputs)
+fees_amount,18000
+fees_currency,EUR
+fees_basis,Fixed fee
+expenses_treatment,At cost; pre-approved over EUR 250
+indirect_tax,Exclusive of VAT; treatment to be confirmed
+billing_schedule,One third per milestone; payable 30 days from invoice
+milestone_1,Data-room handover - client owner - week 1
+milestone_2,First model draft - practitioner owner - week 4
+milestone_3,Final model and memo - practitioner owner - week 8
+start_date,2026-07-06
+target_completion,2026-08-28
+client_responsibilities,Provide complete and accurate data; timely access; management decisions; named contact
+practitioner_responsibilities,Professional competence and due care; confidentiality; report within agreed timeline
+standards_ethics,IESBA International Code of Ethics for Professional Accountants
+liability_cap,Not specified - to be confirmed with legal counsel
+governing_law,Not specified

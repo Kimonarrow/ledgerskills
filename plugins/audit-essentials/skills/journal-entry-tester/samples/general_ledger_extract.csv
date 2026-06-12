@@ -1,0 +1,21 @@
+journal_id,line_no,posting_date,entry_date,period,account,account_name,debit,credit,source,created_by,approved_by,description
+JNL-0140,1,2025-12-03,2025-12-03,2025-12,6100,Inventory Purchases,12500.00,0.00,AP,apclerk,mgrA,Aurora Components Ltd invoice 8841
+JNL-0140,2,2025-12-03,2025-12-03,2025-12,2100,Accounts Payable,0.00,12500.00,AP,apclerk,mgrA,Aurora Components Ltd invoice 8841
+JNL-0141,1,2025-12-10,2025-12-10,2025-12,1100,Accounts Receivable,8400.00,0.00,AR,arclerk,mgrA,Northwind Trading BV sales inv 2207
+JNL-0141,2,2025-12-10,2025-12-10,2025-12,4000,Revenue,0.00,8400.00,AR,arclerk,mgrA,Northwind Trading BV sales inv 2207
+JNL-0142,1,2025-12-27,2025-12-29,2025-12,6300,Marketing Accrual,9800.00,0.00,MANUAL,jsmith,,to balance
+JNL-0142,2,2025-12-27,2025-12-29,2025-12,2200,Accruals,0.00,9800.00,MANUAL,jsmith,,to balance
+JNL-0143,1,2025-12-15,2025-12-15,2025-12,7100,Salaries,45200.00,0.00,PAYROLL,payrollsvc,mgrB,December payroll run
+JNL-0143,2,2025-12-15,2025-12-15,2025-12,1000,Bank,0.00,45200.00,PAYROLL,payrollsvc,mgrB,December payroll run
+JNL-0144,1,2025-12-18,2025-12-18,2025-12,1000,Bank,5300.00,0.00,BANK,bankfeed,mgrA,Customer receipt Northwind Trading BV
+JNL-0144,2,2025-12-18,2025-12-18,2025-12,1100,Accounts Receivable,0.00,5300.00,BANK,bankfeed,mgrA,Customer receipt Northwind Trading BV
+JNL-0150,1,2025-12-31,2026-01-06,2025-12,4000,Revenue,50000.00,0.00,MANUAL,jsmith,,reclass per management
+JNL-0150,2,2025-12-31,2026-01-06,2025-12,1900,Suspense,0.00,50000.00,MANUAL,jsmith,,reclass per management
+JNL-0151,1,2025-12-20,2025-12-20,2025-12,7400,Payroll Taxes Payable,3100.00,0.00,MANUAL,treasury,mgrB,adjust
+JNL-0151,2,2025-12-20,2025-12-20,2025-12,1000,Bank,0.00,3100.00,MANUAL,treasury,mgrB,adjust
+JNL-0152,1,2025-12-22,2025-12-22,2025-12,6100,Inventory Purchases,7650.50,0.00,AP,apclerk,mgrA,Aurora Components Ltd invoice 8902
+JNL-0152,2,2025-12-22,2025-12-22,2025-12,2100,Accounts Payable,0.00,7650.50,AP,apclerk,mgrA,Aurora Components Ltd invoice 8902
+JNL-0153,1,2025-12-28,2025-12-28,2025-12,3200,Retained Earnings,15000.00,0.00,MANUAL,cfo,,correction prior year
+JNL-0153,2,2025-12-28,2025-12-28,2025-12,6500,Repairs Expense,0.00,15000.00,MANUAL,cfo,,correction prior year
+JNL-0154,1,2025-12-31,2025-12-31,2025-12,6300,Marketing Accrual,9950.00,0.00,MANUAL,jsmith,mgrB,year end accrual
+JNL-0154,2,2025-12-31,2025-12-31,2025-12,2200,Accruals,0.00,9950.00,MANUAL,jsmith,mgrB,year end accrual

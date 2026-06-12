@@ -1,0 +1,58 @@
+schemaVersion: 1
+slug: accounting-essentials
+name: accounting-essentials
+displayName: Accounting Essentials
+summary: Four free Claude skills for technical accounting and the close — IFRS 16 leases, bank recs, IFRS 15 revenue and a month-end checklist.
+description: |
+  Accounting Essentials is a free plugin of four skills for technical
+  accounting and the monthly close: building an IFRS 16 lease workpaper with
+  full schedules and journals, reconciling a bank statement to the ledger,
+  working through the IFRS 15 five-step revenue model, and generating a
+  dependency-sequenced month-end close checklist. Public methodology only.
+type: plugin
+categories: [accounting]
+tags: [accounting, ifrs16, ifrs15, leases, revenue-recognition, close, reconciliation]
+vertical: finance
+pricing:
+  tier: free
+source:
+  kind: first-party
+  localPath: plugins/accounting-essentials
+  license: MIT
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: true
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Pure SKILL.md skills; produce Markdown/CSV workpapers and described xlsx structures."
+testEvidence:
+  verdict: pass
+  inputUsed: "Bundled synthetic lease terms, bank statement and contract samples"
+  outputProduced: "Lease schedules, reconciliation workpaper, revenue memo, close tracker"
+  notes: "Synthetic samples included for one-minute verification."
+  testedAt: 2026-06-12
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party. Built on IFRS public methodology; reviewed and scanned clean."
+seo:
+  keywords: [ifrs 16 lease calculation claude, claude accounting skills, ifrs 15 revenue recognition ai, month end close claude]
+bundledSkills:
+  - name: ifrs16-lease-workpaper
+    summary: Lease terms in; ROU asset, lease liability, amortization/depreciation schedules and journals out.
+  - name: bank-reconciliation-helper
+    summary: Match bank to ledger, surface reconciling items, draft the reconciliation workpaper.
+  - name: revenue-recognition-stepper
+    summary: Work the IFRS 15 five steps and draft the technical accounting memo skeleton.
+  - name: month-end-close-checklist
+    summary: Generate a dependency-sequenced close checklist and tracker tailored to the entity.
+faq:
+  - q: Does the IFRS 16 skill produce an actual schedule?
+    a: Yes — it computes the present value, builds the liability and ROU schedules period by period, and drafts the journals. Always review the inputs and rate.
+  - q: Can I use these with US GAAP?
+    a: The methodology is IFRS-first; many steps map to US GAAP (ASC 842 / 606) but verify standard-specific differences with your reviewer.

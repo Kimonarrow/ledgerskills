@@ -1,0 +1,56 @@
+schemaVersion: 1
+slug: tax-essentials
+name: tax-essentials
+displayName: Tax Essentials
+summary: Three free Claude tax drafting aids - EU VAT determinations, transfer-pricing outlines and VAT invoice checks. Preliminary analysis, verify with an advisor.
+description: |
+  Tax Essentials is a free plugin of three drafting aids for tax workflows: a
+  structured EU VAT place-of-supply determination per the VAT Directive
+  2006/112/EC, an OECD-aligned transfer-pricing Local File outline, and a batch
+  VAT invoice content checker. Every output is preliminary analysis to be
+  verified with a qualified tax advisor — never a definitive tax position.
+type: plugin
+categories: [tax]
+tags: [tax, eu-vat, vat-directive, transfer-pricing, oecd, invoices]
+vertical: finance
+pricing:
+  tier: free
+source:
+  kind: first-party
+  localPath: plugins/tax-essentials
+  license: MIT
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: true
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Pure SKILL.md skills; produce determination memos and exception reports. Drafting aids only."
+testEvidence:
+  verdict: pass
+  inputUsed: "Bundled synthetic transaction facts and sample invoices"
+  outputProduced: "VAT determination memo, TP Local File outline, invoice exceptions report"
+  notes: "Synthetic samples included."
+  testedAt: 2026-06-12
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party. EU VAT Directive and OECD public methodology; tax output framed as preliminary throughout; reviewed and scanned clean."
+seo:
+  keywords: [eu vat place of supply claude, claude tax skills, transfer pricing documentation ai, vat invoice check]
+bundledSkills:
+  - name: eu-vat-determinator
+    summary: Structured EU VAT place-of-supply decision tree; outputs a preliminary determination memo.
+  - name: transfer-pricing-doc-outline
+    summary: OECD-aligned Local File outline plus an information-request list.
+  - name: vat-invoice-checker
+    summary: Batch-check invoices against EU VAT content requirements; exceptions report.
+faq:
+  - q: Can I rely on the VAT determination?
+    a: No. It is preliminary structured analysis to speed your own work — always verify the position with a qualified tax advisor.
+  - q: Which VAT rules does it use?
+    a: The EU VAT Directive 2006/112/EC framework. Member-state specifics and rates must be confirmed locally.

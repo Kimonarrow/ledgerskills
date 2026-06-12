@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<Layout
+  title="Blog — testing Claude skills for finance"
+  description="We scan and test Claude skills for finance teams and write up what we find: which skills are safe, which fail, and how to use the good ones."
+  path="/blog/"
+>
+  <section class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-slate-900">Blog</h1>
+    <p class="mt-2 text-slate-600">Scan results, teardowns and walkthroughs. The data nobody else publishes.</p>
+    <ul class="mt-8 space-y-6">
+      {posts.map((p) => (
+        <li class="border-b border-slate-100 pb-6">
+          <a href={`/blog/${p.id}/`} class="group">
+            <h2 class="text-xl font-semibold text-slate-800 group-hover:text-[var(--color-brand-dark)]">{p.data.title}</h2>
+            <p class="mt-1 text-sm text-slate-500">{p.data.description}</p>
+            <p class="mt-2 text-xs text-slate-400">{p.data.pubDate.toISOString().slice(0, 10)}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

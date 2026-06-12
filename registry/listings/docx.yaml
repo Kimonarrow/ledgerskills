@@ -1,0 +1,51 @@
+schemaVersion: 1
+slug: docx
+name: docx
+displayName: docx (Anthropic)
+summary: Anthropic's production Word skill — create and edit .docx with tracked changes. For memos, technical accounting papers and reports.
+description: |
+  The docx skill is one of Anthropic's document skills. For finance it produces
+  the written deliverables: technical accounting memos, audit workpaper
+  narratives, reports and letters, with tracked changes. Pairs naturally with
+  the memo-drafting skills here. Source-available from Anthropic; pinned and
+  scanned by us, never rehosted.
+type: skill
+categories: [documents]
+tags: [docx, word, documents, memos, anthropic]
+vertical: general
+pricing:
+  tier: free
+source:
+  kind: git-subdir
+  repo: anthropics/skills
+  path: skills/docx
+  ref: main
+  pinnedSha: "57546260929473d4e0d1c1bb75297be2fdfa1949"
+  license: LicenseRef-Anthropic-Source-Available
+  author:
+    name: Anthropic
+    url: https://github.com/anthropics/skills
+marketplace:
+  listed: true
+  strict: false
+compatibility:
+  claude-code: compatible
+  claude-ai: tested
+  codex: unknown
+  cursor: unknown
+  notes: "Anthropic's own production skill; powers Claude's Word features on claude.ai."
+testEvidence:
+  verdict: untested
+  notes: "Scanned and SHA-pinned by LedgerSkills; not yet independently workflow-tested by us. Anthropic's production skill."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "Third-party (Anthropic). Source-available — link out and pin, never rehost."
+seo:
+  keywords: [anthropic docx skill, claude word document skill, claude memo drafting, claude code docx]
+faq:
+  - q: Does it support tracked changes?
+    a: Yes — useful for review cycles on memos and reports.
+  - q: Is it open source?
+    a: No, source-available from Anthropic. We pin and link to the original.

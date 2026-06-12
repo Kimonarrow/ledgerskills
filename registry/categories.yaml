@@ -1,0 +1,45 @@
+audit:
+  title: Audit skills
+  blurb: >
+    Skills for audit fieldwork: journal-entry testing, sampling, tie-outs,
+    disclosure checklists and workpaper drafting. Built around ISA concepts and
+    public methodology — never any firm's internal templates.
+accounting:
+  title: Accounting skills
+  blurb: >
+    Skills for technical accounting and the close: IFRS 16 lease schedules,
+    revenue recognition memos, reconciliations and close checklists.
+fpa:
+  title: FP&A skills
+  blurb: >
+    Skills for planning and analysis: model linting, DCF review, variance
+    commentary, board-pack summaries and ratio analysis.
+tax:
+  title: Tax skills
+  blurb: >
+    Structured drafting aids for tax workflows: EU VAT determinations, transfer
+    pricing documentation outlines and invoice compliance checks. Always
+    preliminary analysis to verify with an advisor — never definitive positions.
+advisory:
+  title: Advisory skills
+  blurb: >
+    Skills for deals and client work: due-diligence request lists and
+    engagement letter drafting.
+documents:
+  title: Document skills
+  blurb: >
+    Curated third-party skills for the file formats finance runs on — xlsx,
+    pdf, docx, pptx — each scanned and pinned to a reviewed commit.
+data:
+  title: Data skills
+  blurb: >
+    Curated third-party skills for data extraction, transformation and
+    visualization in finance workflows.
+productivity:
+  title: Productivity skills
+  blurb: >
+    General workflow skills that earn their place in a finance toolkit.
+meta:
+  title: Meta skills
+  blurb: >
+    Skills about skills — creators and helpers for building your own.

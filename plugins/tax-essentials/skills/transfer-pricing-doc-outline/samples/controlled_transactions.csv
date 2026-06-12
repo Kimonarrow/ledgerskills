@@ -1,0 +1,7 @@
+local_entity,local_country,counterparty,counterparty_country,relationship,transaction_type,direction,contractual_terms,annual_amount,currency,intercompany_agreement
+Aurora Components Ltd,United Kingdom,Aurora Manufacturing Sp. z o.o.,Poland,Fellow subsidiary,Purchase of finished goods,Recipient (buyer),FOB Gdansk; 60-day terms,4200000,EUR,Distribution Agreement 2023 (present)
+Aurora Components Ltd,United Kingdom,Aurora IP Holding BV,Netherlands,Fellow subsidiary,Trademark royalty,Recipient (licensee),3% of net sales; quarterly,640000,EUR,Licence Agreement 2022 (present)
+Aurora Components Ltd,United Kingdom,Aurora Treasury Ltd,Ireland,Fellow subsidiary,Intragroup loan interest,Recipient (borrower),5-yr term loan; floating + margin,185000,EUR,Facility Agreement 2024 (present)
+Aurora Components Ltd,United Kingdom,Aurora Shared Services Kft.,Hungary,Fellow subsidiary,Management and IT services,Recipient,Cost plus 5%; monthly recharge,310000,EUR,Services Agreement (to be obtained)
+Aurora Components Ltd,United Kingdom,Northwind Trading BV,Netherlands,Fellow subsidiary,Sale of spare parts,Provider (seller),Ex-works; 30-day terms,520000,EUR,Supply Agreement (to be obtained)
+Aurora Components Ltd,United Kingdom,Aurora R&D GmbH,Germany,Fellow subsidiary,Contract R&D services,Provider,Cost plus 8%; cost reimbursement,95000,EUR,R&D Services Agreement 2023 (present)

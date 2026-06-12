@@ -1,0 +1,51 @@
+schemaVersion: 1
+slug: skill-creator
+name: skill-creator
+displayName: skill-creator (Anthropic)
+summary: Anthropic's open-source skill for authoring new Agent Skills. For finance devs and power users building their own skills.
+description: |
+  The skill-creator skill helps you author new Agent Skills — scaffolding the
+  SKILL.md, frontmatter and structure. We list it for the secondary audience:
+  finance engineers and power users who want to build their own domain skills
+  on top of the patterns shown across LedgerSkills. Apache-2.0 licensed; pinned
+  to a reviewed commit and scanned.
+type: skill
+categories: [meta]
+tags: [skill-creator, authoring, meta, developer, anthropic]
+vertical: general
+pricing:
+  tier: free
+source:
+  kind: git-subdir
+  repo: anthropics/skills
+  path: skills/skill-creator
+  ref: main
+  pinnedSha: "57546260929473d4e0d1c1bb75297be2fdfa1949"
+  license: Apache-2.0
+  author:
+    name: Anthropic
+    url: https://github.com/anthropics/skills
+marketplace:
+  listed: true
+  strict: false
+compatibility:
+  claude-code: compatible
+  claude-ai: compatible
+  codex: unknown
+  cursor: unknown
+  notes: "Anthropic's open-source authoring helper."
+testEvidence:
+  verdict: untested
+  notes: "Scanned and SHA-pinned by LedgerSkills; not yet independently workflow-tested by us. Anthropic's open-source skill."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "Third-party (Anthropic). Apache-2.0 — link out and pin, never rehost."
+seo:
+  keywords: [anthropic skill creator, how to create claude skill, build claude code skill, agent skill authoring]
+faq:
+  - q: Who is this for?
+    a: Finance developers and power users who want to author their own skills using the same patterns we use.
+  - q: What license is it?
+    a: Apache-2.0 (open source), unlike Anthropic's document skills which are source-available.

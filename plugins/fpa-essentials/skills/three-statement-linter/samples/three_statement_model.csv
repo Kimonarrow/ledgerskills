@@ -1,0 +1,25 @@
+Statement,Line Item,FY2023,FY2024,FY2025
+IS,Revenue,12000,15600,21450
+IS,COGS,-7200,-9360,-12870
+IS,Gross Profit,4800,6240,8580
+IS,Operating Expenses,-2800,-3500,-4400
+IS,Depreciation,-600,-720,-820
+IS,Interest Expense,-180,-210,-260
+IS,Tax,-305,-453,-775
+IS,Net Income,915,1357,2325
+BS,Cash,1400,1980,2535
+BS,Accounts Receivable,1500,2080,3100
+BS,Inventory,1200,1820,2640
+BS,PP&E Net,4200,5100,5980
+BS,Accounts Payable,-900,-1240,-1810
+BS,Debt,-3000,-3200,-3500
+BS,Share Capital,-2000,-2000,-2000
+BS,Retained Earnings,-2400,-4540,-6945
+CF,Net Income,,1357,2325
+CF,Depreciation,,720,820
+CF,Change in AR,,-580,-1020
+CF,Change in Inventory,,-620,-820
+CF,Change in AP,,340,570
+CF,Capex,,-1620,-1700
+CF,Change in Debt,,200,300
+CF,Closing Cash,,1797,2475

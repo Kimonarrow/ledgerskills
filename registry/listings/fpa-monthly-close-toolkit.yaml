@@ -1,0 +1,63 @@
+schemaVersion: 1
+slug: fpa-monthly-close-toolkit
+name: fpa-monthly-close-toolkit
+displayName: FP&A Monthly Close Toolkit
+summary: Run the whole close, not one report — seven premium Claude skills from orchestration to the management deck.
+description: |
+  FP&A Monthly Close Toolkit is the premium pack for the people who own the
+  calendar. Seven skills run the close end-to-end: orchestrating the close
+  plan, full P&L and balance-sheet flux analysis, a direct-method 13-week cash
+  forecast, a headcount and payroll-cost bridge, a KPI pack, a management deck
+  builder, and covenant monitoring. Everything feeds the deck. Close in days,
+  not weeks.
+type: command-pack
+categories: [fpa]
+tags: [fpa, monthly-close, flux-analysis, cash-forecast, kpi, covenants, reporting]
+vertical: finance
+pricing:
+  tier: paid
+  priceEUR: 39
+  foundingPriceEUR: 29
+  privateRepo: ledgerskills-pro
+  # checkoutUrl is set at deploy from the Polar product (see docs/DEPLOY.md)
+source:
+  kind: private
+  localPath: ../ledgerskills-pro/plugins/fpa-monthly-close-toolkit
+  license: LicenseRef-LedgerSkills-Commercial
+  author:
+    name: LedgerSkills
+marketplace:
+  listed: false
+compatibility:
+  claude-code: tested
+  claude-ai: compatible
+  codex: compatible
+  cursor: unknown
+  notes: "Delivered via a private marketplace repo; access granted automatically on purchase."
+curation:
+  status: listed
+  addedAt: 2026-06-12
+  lastReviewedAt: 2026-06-12
+  notes: "First-party premium. Generic FP&A best practice; reviewed and scanned clean."
+seo:
+  keywords: [monthly close toolkit claude, 13 week cash forecast ai, flux analysis claude, management reporting deck ai]
+bundledSkills:
+  - name: close-orchestrator
+    summary: Dependency-sequenced close plan, critical path, live tracker and daily stand-up summary.
+  - name: flux-analysis-pro
+    summary: Full P&L and BS flux with thresholds, drivers and reviewer-ready commentary.
+  - name: cash-forecast-13-week
+    summary: Direct-method 13-week cash forecast with rolling balance and liquidity headroom.
+  - name: headcount-bridge
+    summary: FTE and payroll-cost bridge between periods with commentary.
+  - name: kpi-pack-builder
+    summary: Margin, working-capital, liquidity and optional SaaS KPIs, trended with breach flags.
+  - name: mgmt-deck-builder
+    summary: Close outputs to a slide-by-slide management deck outline with speaker notes.
+  - name: covenant-monitor
+    summary: Leverage, interest-cover, DSCR and gearing vs thresholds, with a compliance-certificate workpaper.
+faq:
+  - q: Does it build the actual PowerPoint?
+    a: The deck builder produces a complete slide-by-slide outline with content and speaker notes; pair it with the third-party pptx skill to render the file.
+  - q: How is access delivered?
+    a: Automatically on purchase via a private repo invite; see the pack README for the two-minute setup.
