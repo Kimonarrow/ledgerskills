@@ -18,11 +18,17 @@ In this chat, run:
 ```
 Choose GitHub.com, HTTPS, authenticate via browser. When it finishes, tell me and I will create and push both repos.
 
-## 3. Create and push the repos (I run these once you are authenticated)
+## 3. Create and push the repos
+**One-shot (recommended):** once `gh auth login` has succeeded, run:
 ```
-# public
+pwsh ledgerskills/scripts/deploy-push.ps1
+```
+It reads your GitHub username, sets `githubOwner` in `config/brand.json`, regenerates and validates the marketplace, commits the config change, and creates + pushes both repos (idempotent — safe to re-run).
+
+**Manual equivalent:**
+```
+node ledgerskills/scripts/set-owner.mjs <owner>     # set githubOwner, then: npm run gen && npm run validate, commit
 gh repo create <owner>/ledgerskills --public --source ledgerskills --remote origin --push
-# private
 gh repo create <owner>/ledgerskills-pro --private --source ledgerskills-pro --remote origin --push
 ```
 
